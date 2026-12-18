@@ -1,0 +1,5 @@
+dataset,cls,records,events,record_share
+Asia,earthquake,34908,12294,0.629
+Asia,explosion,20580,6915,0.371
+PNW,earthquake,76119,33473,0.878
+PNW,explosion,10537,5693,0.122

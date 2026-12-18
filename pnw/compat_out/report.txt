@@ -1,0 +1,40 @@
+CLASS BALANCE (records within 300 km, max 3 stations/event)
+dataset        cls  records  events  record_share
+   Asia earthquake    34908   12294         0.629
+   Asia  explosion    20580    6915         0.371
+    PNW earthquake    76119   33473         0.878
+    PNW  explosion    10537    5693         0.122
+
+SUMMARY (overlap: 1 = same distribution, 0 = no overlap)
+    variable        cls  PNW_median  Asia_median  overlap               verdict
+     dist_km earthquake       23.00       119.85     0.30             DIFFERENT
+     dist_km  explosion       41.33       221.61     0.33             DIFFERENT
+         mag earthquake        1.08         2.78     0.15             DIFFERENT
+         mag  explosion        1.50         2.80     0.25             DIFFERENT
+    depth_km earthquake        9.83         6.85     0.63        partly similar
+    depth_km  explosion       -0.54         0.00     0.99               similar
+  local_hour earthquake       11.95        12.23     0.96               similar
+  local_hour  explosion       13.12        13.77     0.80               similar
+channel band        all         NaN          NaN     0.65 see channel_types.csv
+
+PNW DISTANCE WEIGHTS (>1 = oversample this PNW bin to look like Asia; empty = PNW has no data there)
+       cls   dist_bin  asia_share  pnw_share  pnw_weight
+earthquake    (0, 25]       0.025      0.534        0.05
+earthquake   (25, 50]       0.092      0.288        0.32
+earthquake  (50, 100]       0.292      0.145        2.01
+earthquake (100, 150]       0.209      0.024        8.83
+earthquake (150, 200]       0.162      0.004       46.20
+earthquake (200, 250]       0.102      0.002       43.93
+earthquake (250, 300]       0.118      0.003       42.31
+ explosion    (0, 25]       0.051      0.249        0.20
+ explosion   (25, 50]       0.067      0.349        0.19
+ explosion  (50, 100]       0.110      0.303        0.36
+ explosion (100, 150]       0.106      0.082        1.31
+ explosion (150, 200]       0.083      0.016        5.24
+ explosion (200, 250]       0.425      0.001      344.77
+ explosion (250, 300]       0.158      0.001      276.74
+
+NOTES
+- Magnitude scales differ (PNW: Ml/Md; ISC: mb/ML...), so compare magnitudes only roughly - see magnitude_types.csv.
+- Depth and local hour are shortcut features; compare them to understand the labels, not to train on.
+- Asia records = nearest 3 open stations (rate >= 40 Hz) per event; real download success is ~50-70%.
