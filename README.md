@@ -55,9 +55,13 @@ recorded farther away than earthquakes, so we also report results per distance b
 | `ssl_pretrain.py` | self-supervised (SimCLR) pretraining on Asia waveforms |
 | `run_overnight.sh`, `run_heavy.sh` | run the experiment batches on a GPU machine |
 | `analyze_results.py` | summary tables from a results folder |
+| `download_asia.py` | builds one year of the Central Asia dataset: ISC events, station choice, FDSN download, 90 s cut at 50 Hz |
+| `check_asia_dataset.py` | quality checks for one year of the Asia dataset |
+| `eda_dataset.py` | analysis of labels, metadata, features and drift; writes the tables in `eda/` |
+| `show_example.py` | prints one real event with its traces |
 
-Added through separate pull requests: the Asia dataset pipeline and data analysis, the PNW analysis (`pnw/`), and the
-classic baseline (`baseline_classic.py`).
+Still to be added through separate pull requests: the PNW analysis (`pnw/`) and the classic baseline
+(`baseline_classic.py`).
 
 ## How to run
 ```
