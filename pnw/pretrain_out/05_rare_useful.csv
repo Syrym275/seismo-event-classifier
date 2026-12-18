@@ -1,0 +1,5 @@
+subset,earthquake_traces,explosion_traces,events
+dist >= 100 km,3284,541,2705
+dist >= 150 km,612,96,476
+mag >= 2.0,13123,1344,4050
+dist >= 100 km & mag >= 2.0,2037,356,1557

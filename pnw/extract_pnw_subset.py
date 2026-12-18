@@ -1,0 +1,204 @@
+"""
+Extract the pretraining subset (set A, which contains sets B-E) from the big PNW waveform file
+into a small SeisBench-format dataset.
+
+Run (after the download finished), in D:\\seismo\\data\\pnw :
+    python -m pip install h5py scipy seisbench pandas numpy
+    python extract_pnw_subset.py
+Options:
+    --waveforms comcat_waveforms.hdf5   --metadata comcat_metadata.csv   --sets pretrain_out
+    --out pnw_pretrain                  (output folder)
+    --rate 50                           target sampling rate (Hz)
+    --before-p 15 --after-p 75          window around the P arrival (s) -> 90 s
+    --keep-full                         keep the original 150 s @ 100 Hz instead (about 3x bigger)
+
+What it does
+  1. reads the trace list from pretrain_out/candidate_A_all_quality.csv (A contains B, C, D, E)
+  2. reads those traces from the big HDF5 file (grouped by block, so it is fast)
+  3. reorders components to Z, N, E; removes the mean; resamples 100 -> 50 Hz (with anti-alias filter);
+     cuts a P-aligned window (15 s before P to 75 s after P), zero-padding if the trace is too short
+  4. writes pnw_pretrain/waveforms.hdf5 + metadata.csv (SeisBench format, opens with sbd.WaveformDataset)
+     metadata keeps all original columns + set_A ... set_E flags (True if the trace is in that set)
+  5. verifies the result (counts, shapes, NaNs, P position) and writes pnw_pretrain/extract_report.txt
+After it says "VERIFIED", you can delete comcat_waveforms.hdf5 (62.7 GB).
+"""
+
+import argparse
+import glob
+import os
+import time
+
+import h5py
+import numpy as np
+import pandas as pd
+from scipy.signal import resample_poly
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--waveforms", default="comcat_waveforms.hdf5")
+ap.add_argument("--metadata", default="comcat_metadata.csv")
+ap.add_argument("--sets", default="pretrain_out")
+ap.add_argument("--out", default="pnw_pretrain")
+ap.add_argument("--rate", type=float, default=50)
+ap.add_argument("--before-p", type=float, default=15)
+ap.add_argument("--after-p", type=float, default=75)
+ap.add_argument("--keep-full", action="store_true")
+ap.add_argument("--limit", type=int, default=None, help="only first N traces (for a quick test)")
+args = ap.parse_args()
+os.makedirs(args.out, exist_ok=True)
+t0 = time.time()
+log_lines = []
+
+
+def log(s):
+    print(time.strftime("%H:%M:%S"), s, flush=True)
+    log_lines.append(str(s))
+
+
+# ------------------------------------------------------------------ 1. which traces
+sets = {}
+for f in sorted(glob.glob(os.path.join(args.sets, "candidate_*.csv"))):
+    name = os.path.basename(f)[len("candidate_"):-4]          # e.g. A_all_quality
+    sets["set_" + name.split("_")[0]] = set(pd.read_csv(f, usecols=["trace_name"]).trace_name.astype(str))
+if "set_A" not in sets:
+    raise SystemExit(f"candidate_A_all_quality.csv not found in {args.sets}. Run pnw_pretrain_analysis.py first.")
+log("sets found: " + ", ".join(f"{k}={len(v):,}" for k, v in sets.items()))
+
+meta = pd.read_csv(args.metadata, low_memory=False)
+meta["trace_name"] = meta.trace_name.astype(str)
+sel = meta[meta.trace_name.isin(sets["set_A"])].copy()
+for k, v in sets.items():
+    sel[k] = sel.trace_name.isin(v)
+if args.limit:
+    sel = sel.head(args.limit)
+missing = len(sets["set_A"]) - len(sel) if not args.limit else 0
+log(f"selected {len(sel):,} traces from metadata ({missing} names not found)")
+
+# ------------------------------------------------------------------ 2. open source file
+src = h5py.File(args.waveforms, "r")
+df = {k: src["data_format"][k][()] for k in src["data_format"].keys()} if "data_format" in src else {}
+df = {k: (v.decode() if isinstance(v, bytes) else v) for k, v in df.items()}
+src_order = str(df.get("component_order", "ZNE"))
+dim_order = str(df.get("dimension_order", "CW"))
+src_rate = float(sel["trace_sampling_rate_hz"].iloc[0]) if "trace_sampling_rate_hz" in sel else 100.0
+log(f"source format: {df}  -> component order {src_order}, dimension order {dim_order}, {src_rate} Hz")
+if dim_order != "CW":
+    raise SystemExit("Expected dimension order CW (components x samples).")
+
+
+def parse_location(loc):
+    out = []
+    for part in loc.replace(" ", "").split(","):
+        bits = part.split(":")
+        conv = [int(b) if b != "" else None for b in bits]
+        out.append(conv[0] if len(bits) == 1 else slice(*conv))
+    return tuple(out)
+
+
+def comp_index(order_row):
+    """indices that reorder a trace's components to Z, N, E (falls back to dataset order)."""
+    order = str(order_row) if isinstance(order_row, str) and order_row else src_order
+    return [order.index(c) if c in order else None for c in "ZNE"]
+
+
+# ------------------------------------------------------------------ 3. read + process + write
+import seisbench.data as sbd  # noqa: E402
+
+rate = src_rate if args.keep_full else args.rate
+up, down = (1, 1) if args.keep_full else (int(round(rate)), int(round(src_rate)))
+g = np.gcd(up, down)
+up, down = up // g, down // g
+n_before, n_after = int(args.before_p * rate), int(args.after_p * rate)
+win = n_before + n_after
+
+out_meta_path = os.path.join(args.out, "metadata.csv")
+out_wave_path = os.path.join(args.out, "waveforms.hdf5")
+for p in (out_meta_path, out_wave_path):
+    if os.path.exists(p):
+        os.remove(p)
+
+sel["x_block"] = sel.trace_name.str.split("$").str[0]
+sel["x_loc"] = sel.trace_name.str.split("$").str[1].fillna(":")
+sel["x_row"] = sel.x_loc.str.split(",").str[0].astype(int)
+order_col = "trace_component_order" if "trace_component_order" in sel else None
+
+n_done, n_pad, n_bad = 0, 0, 0
+with sbd.WaveformDataWriter(out_meta_path, out_wave_path) as writer:
+    writer.data_format = {"dimension_order": "CW", "component_order": "ZNE",
+                          "sampling_rate": rate, "measurement": "velocity", "unit": "counts",
+                          "instrument_response": "not restituted"}
+    for block, grp in sel.sort_values(["x_block", "x_row"]).groupby("x_block", sort=False):
+        ds = src["data"][block]
+        rows = grp.x_row.values
+        # one read per block with sorted unique rows (much faster than trace-by-trace)
+        urows = np.unique(rows)
+        data = ds[urows.tolist()] if len(urows) < ds.shape[0] else ds[()]
+        pos = {r: i for i, r in enumerate(urows)} if len(urows) < ds.shape[0] else {r: r for r in urows}
+        for rec in grp.itertuples(index=False):
+            loc = parse_location(rec.x_loc)
+            x = data[pos[rec.x_row]]
+            x = x[loc[1:]] if len(loc) > 1 else x          # apply the remaining slices (components, samples)
+            x = np.asarray(x, dtype=np.float64)
+            ci = comp_index(getattr(rec, order_col) if order_col else None)
+            x = np.stack([x[i] if i is not None and i < x.shape[0] else np.zeros(x.shape[1]) for i in ci])
+            if not np.all(np.isfinite(x)):
+                x = np.nan_to_num(x)
+                n_bad += 1
+            x = x - x.mean(axis=1, keepdims=True)
+            m = rec._asdict()
+            p_src = m.get("trace_P_arrival_sample")
+            s_src = m.get("trace_S_arrival_sample")
+            if args.keep_full:
+                y, p_new, s_new, start_shift = x, p_src, s_src, 0.0
+            else:
+                xr = resample_poly(x, up, down, axis=1)
+                p = int(round(p_src * up / down))
+                a, b = p - n_before, p + n_after
+                y = np.zeros((3, win))
+                lo, hi = max(a, 0), min(b, xr.shape[1])
+                y[:, lo - a: hi - a] = xr[:, lo:hi]
+                if lo > a or hi < b:
+                    n_pad += 1
+                p_new = n_before
+                s_new = (round(s_src * up / down) - a) if pd.notna(s_src) else np.nan
+                start_shift = a / rate
+            m = {k: v for k, v in m.items() if not k.startswith("x_")}
+            m["trace_sampling_rate_hz"] = rate
+            m["trace_P_arrival_sample"] = p_new
+            m["trace_S_arrival_sample"] = s_new
+            if "trace_start_time" in m and not args.keep_full:
+                m["trace_start_time"] = (pd.Timestamp(m["trace_start_time"]) + pd.Timedelta(seconds=start_shift)).isoformat()
+            m["trace_component_order"] = "ZNE"
+            m["source_trace_name"] = m.pop("trace_name")
+            writer.add_trace(m, y.astype(np.float32))
+            n_done += 1
+        if n_done % 5000 < len(grp):
+            el = time.time() - t0
+            log(f"  {n_done:,}/{len(sel):,} traces  ({el / 60:.1f} min, ~{el / n_done * (len(sel) - n_done) / 60:.0f} min left)")
+src.close()
+log(f"written {n_done:,} traces; zero-padded windows: {n_pad:,}; traces with NaN/inf fixed: {n_bad}")
+
+# ------------------------------------------------------------------ 4. verify
+ds = sbd.WaveformDataset(args.out, component_order="ZNE", dimension_order="NCW", cache=None)
+ok = True
+checks = []
+checks.append(("trace count", len(ds) == n_done, f"{len(ds):,} vs {n_done:,}"))
+idx = np.random.default_rng(0).choice(len(ds), size=min(200, len(ds)), replace=False)
+shapes = {ds.get_waveforms(int(i)).shape for i in idx}
+checks.append(("shape", shapes == {(3, len(ds.get_waveforms(0)[0]))}, str(shapes)))
+nan = any(not np.all(np.isfinite(ds.get_waveforms(int(i)))) for i in idx)
+checks.append(("no NaN", not nan, ""))
+if not args.keep_full:
+    pz = ds.metadata.trace_P_arrival_sample.unique()
+    checks.append(("P at fixed sample", len(pz) == 1 and pz[0] == n_before, str(pz[:5])))
+for k in sets:
+    if k in ds.metadata:
+        checks.append((f"{k} size", True, f"{int(ds.metadata[k].sum()):,} traces"))
+for name, good, info in checks:
+    log(f"  [{'OK' if good else 'FAIL'}] {name}: {info}")
+    ok &= good
+size_gb = os.path.getsize(out_wave_path) / 1e9
+log(f"output: {out_wave_path} ({size_gb:.2f} GB) + metadata.csv")
+log("VERIFIED - you can delete the big comcat_waveforms.hdf5 now." if ok else "CHECK FAILED - keep the big file and send me extract_report.txt")
+log(f"total time {(time.time() - t0) / 60:.1f} min")
+with open(os.path.join(args.out, "extract_report.txt"), "w", encoding="utf-8") as f:
+    f.write("\n".join(log_lines))

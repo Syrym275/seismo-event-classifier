@@ -1,0 +1,6 @@
+step,earthquake_traces,explosion_traces,events,has_S_share
+all,163064,15875,46054,1.0
+3 components,113416,12045,39209,1.0
+SNR >= 5 dB,75328,8380,32257,1.0
+has P pick,75328,8380,32257,1.0
+"band in ['BH', 'HH', 'EH']",75328,8380,32257,1.0
