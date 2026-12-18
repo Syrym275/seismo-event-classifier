@@ -1,0 +1,10 @@
+preferred_source_magnitude_type,earthquake,explosion,mining explosion
+M,0.0,0.003,0.0
+ML,0.003,0.0,0.002
+MLh,0.001,0.0,0.0
+MS,0.006,0.0,0.0
+MW,0.001,0.0,0.0
+mb,0.9,0.996,0.967
+mbtmp,0.0,0.0,0.0
+ml,0.006,0.0,0.0
+mpv,0.083,0.0,0.031
