@@ -1,0 +1,6 @@
+split,year,events_earthquake,events_explosion,events_mining_explosion,traces_earthquake,traces_explosion,traces_mining_explosion,expl_share_events
+train,2019,4864.0,149.0,2183.0,12704.0,428.0,3564.0,0.324
+train,2020,5112.0,267.0,2066.0,13424.0,799.0,3267.0,0.313
+train,2021,8667.0,479.0,2193.0,23963.0,1322.0,3112.0,0.236
+val,2022,3206.0,661.0,2700.0,7872.0,1869.0,4013.0,0.512
+test,2023,3061.0,615.0,1719.0,7345.0,1829.0,2765.0,0.433

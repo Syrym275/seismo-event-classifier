@@ -1,0 +1,13 @@
+data,column,level,eq_median,eq_IQR,expl_median,expl_IQR,auc_alone,sep
+asia,path_ep_distance_km,trace,110.68,75.5-165.6,194.21,100.2-250.2,0.67,0.67
+asia,snr_db,trace,7.02,1.2-17.7,4.92,1.1-13.3,0.45,0.55
+asia,preferred_source_magnitude,event,2.53,2.2-3.0,2.73,2.4-3.0,0.56,0.56
+asia,source_depth_km,event,10.0,0.0-17.0,0.0,0.0-0.0,0.17,0.83
+asia,hour_local,event,11.98,5.6-17.8,14.62,13.2-16.5,0.62,0.62
+asia,daytime,event,0.0,0.0-1.0,1.0,1.0-1.0,0.74,0.74
+pnw,path_ep_distance_km,trace,25.12,11.8-47.7,39.38,23.0-63.0,0.64,0.64
+pnw,snr_db,trace,16.59,10.6-24.4,13.48,9.2-19.2,0.4,0.6
+pnw,preferred_source_magnitude,event,1.1,0.7-1.6,1.54,1.2-1.9,0.71,0.71
+pnw,source_depth_km,event,9.45,3.5-17.5,-0.54,-0.8--0.4,0.05,0.95
+pnw,hour_local,event,11.92,5.7-18.2,13.17,11.1-14.3,0.53,0.53
+pnw,daytime,event,0.0,0.0-1.0,1.0,1.0-1.0,0.78,0.78

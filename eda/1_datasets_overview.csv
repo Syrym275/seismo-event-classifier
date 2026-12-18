@@ -1,0 +1,4 @@
+dataset,traces,events,stations,networks,traces_per_event_median,expl_share_traces,expl_share_events,metadata_columns,model_input
+Asia 2019-2023,88276,37942,44,6,3.0,0.26,0.343,30,"3 x 4500 waveform (CNN uses 3 x 4000 = 12,000 numbers)"
+PNW pretrain (all sets),64949,32257,475,9,2.0,0.121,0.146,44,"3 x 4500 waveform (CNN uses 3 x 4000 = 12,000 numbers)"
+PNW set C,22549,11785,463,9,2.0,0.347,0.4,44,"3 x 4500 waveform (CNN uses 3 x 4000 = 12,000 numbers)"
