@@ -1,0 +1,325 @@
+"""
+train_cnn.py - CNN experiments on raw waveforms (same model for all of them).
+
+Experiments (names = result folders in results/):
+  scratch      train on Asia only (train 2019-2021, validate 2022, test 2023)
+  pre_<S>      pretrain on PNW candidate set S (A, B, C, D, E), then evaluate it zero-shot on Asia
+  ft_<S>       fine-tune pre_<S> on Asia (same split as scratch)
+
+  python train_cnn.py all                      # scratch, then pre_C ft_C, pre_A ft_A, ... (finished ones are skipped)
+  python train_cnn.py scratch pre_C ft_C       # only these
+  python train_cnn.py all --quick              # tiny test run, results in results_quick/
+  python train_cnn.py all --seeds 1,2          # repeat everything with other random seeds
+  python train_cnn.py scratch ft_C ft_SSL --fracs 0.05,0.1,0.25,0.5 --seeds 0,1,2   # learning curves
+  ft_SSL       fine-tune the self-supervised encoder from ssl_pretrain.py (results/ssl/encoder.pt)
+
+Result folder names: <exp>[_eqkeep<k>][_f<fraction>][_s<seed>]  (seed 0 and fraction 1 have no suffix).
+ft_<S> with seed k starts from pre_<S>_s<k> (pretraining with the same seed).
+Each experiment folder: model_best.pt, history.csv, metrics.csv, by_distance.csv, predictions_test.csv, config.json
+
+Input: 80 s window (random shift during training, P 10 s after the start at evaluation), 3 components ZNE,
+bandpass 1-20 Hz, each trace divided by its max amplitude. Only the waveform goes in: no depth, time, location.
+"""
+import argparse
+import contextlib
+import json
+import math
+import os
+import time
+
+import numpy as np
+import pandas as pd
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+import sd_common as C
+
+L = 4000                      # 80 s input window
+MAX_SHIFT = C.NSAMP - L       # random start 0..500 samples during training
+EVAL_START = MAX_SHIFT // 2   # P at 10 s in the evaluation window
+
+
+# --------------------------------------------------------------------------- model
+class Block(nn.Module):
+    def __init__(self, cin, cout, k=7):
+        super().__init__()
+        self.c1 = nn.Conv1d(cin, cout, k, padding=k // 2, bias=False)
+        self.b1 = nn.BatchNorm1d(cout)
+        self.c2 = nn.Conv1d(cout, cout, k, padding=k // 2, bias=False)
+        self.b2 = nn.BatchNorm1d(cout)
+        self.skip = nn.Conv1d(cin, cout, 1, bias=False) if cin != cout else nn.Identity()
+        self.pool = nn.MaxPool1d(2)
+
+    def forward(self, x):
+        y = F.gelu(self.b1(self.c1(x)))
+        y = self.b2(self.c2(y))
+        return self.pool(F.gelu(y + self.skip(x)))
+
+
+class SeisCNN(nn.Module):
+    """1D residual CNN, about 1.3 M parameters. Output: one logit (explosion)."""
+
+    def __init__(self, chans=(32, 64, 96, 128, 192, 256), drop=0.3):
+        super().__init__()
+        self.stem = nn.Sequential(nn.Conv1d(3, chans[0], 11, stride=2, padding=5, bias=False),
+                                  nn.BatchNorm1d(chans[0]), nn.GELU())
+        blocks, cin = [], chans[0]
+        for c in chans:
+            blocks.append(Block(cin, c))
+            cin = c
+        self.blocks = nn.Sequential(*blocks)
+        self.head = nn.Sequential(nn.Dropout(drop), nn.Linear(2 * cin, 1))
+
+    def features(self, x):
+        x = self.blocks(self.stem(x))
+        return torch.cat([x.mean(-1), x.amax(-1)], 1)          # 512 values
+
+    def forward(self, x):
+        return self.head(self.features(x)).squeeze(1)
+
+
+# --------------------------------------------------------------------------- training
+def amp(dev):
+    if dev.type == "cuda":
+        return torch.autocast("cuda", dtype=torch.bfloat16)
+    return contextlib.nullcontext()
+
+
+def crop(Xd, idx, starts):
+    xb = Xd[idx]
+    gi = (starts[:, None] + torch.arange(L, device=Xd.device)[None]).unsqueeze(1).expand(-1, 3, -1)
+    return xb.gather(2, gi)
+
+
+@torch.no_grad()
+def predict(model, Xd, idx_np, dev, bs=1024):
+    model.eval()
+    out = []
+    for i in range(0, len(idx_np), bs):
+        idx = torch.as_tensor(idx_np[i:i + bs], device=dev)
+        starts = torch.full((len(idx),), EVAL_START, device=dev, dtype=torch.long)
+        with amp(dev):
+            logit = model(crop(Xd, idx, starts))
+        out.append(torch.sigmoid(logit.float()).cpu().numpy())
+    return np.concatenate(out) if out else np.zeros(0)
+
+
+def fit(model, Xd, y, tr_idx, va_idx, dev, out, a, lr, epochs, patience, seed):
+    from sklearn.metrics import roc_auc_score
+    rng = np.random.default_rng(seed)
+    torch.manual_seed(seed)
+    yd = torch.as_tensor(y, dtype=torch.float32, device=dev)
+    pos = y[tr_idx].mean()
+    pos_weight = torch.tensor((1 - pos) / pos, device=dev)        # balanced loss
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-2)
+    steps = math.ceil(len(tr_idx) / a.batch)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=lr, total_steps=epochs * steps, pct_start=0.1)
+    best_auc, best_ep, hist = -1.0, 0, []
+    ckpt = os.path.join(out, "model_best.pt")
+    for ep in range(1, epochs + 1):
+        model.train()
+        perm = rng.permutation(tr_idx)
+        t0, tot, n = time.time(), torch.zeros((), device=dev), 0
+        for i in range(0, len(perm), a.batch):
+            idx = torch.as_tensor(perm[i:i + a.batch], device=dev)
+            if len(idx) < 2:
+                continue
+            starts = torch.randint(0, MAX_SHIFT + 1, (len(idx),), device=dev)
+            xb = crop(Xd, idx, starts)
+            xb = xb * torch.where(torch.rand(len(idx), 1, 1, device=dev) < 0.5, -1.0, 1.0)   # polarity flip
+            with amp(dev):
+                logit = model(xb)
+            loss = F.binary_cross_entropy_with_logits(logit.float(), yd[idx], pos_weight=pos_weight)
+            opt.zero_grad(set_to_none=True)
+            loss.backward()
+            opt.step()
+            sched.step()
+            tot += loss.detach() * len(idx)
+            n += len(idx)
+        pv = predict(model, Xd, va_idx, dev)
+        auc = roc_auc_score(y[va_idx], pv)
+        h = {"epoch": ep, "train_loss": float(tot) / max(n, 1), "val_auc": auc,
+             "lr": sched.get_last_lr()[0], "sec": time.time() - t0}
+        hist.append(h)
+        pd.DataFrame(hist).to_csv(os.path.join(out, "history.csv"), index=False)
+        mark = ""
+        if auc > best_auc:
+            best_auc, best_ep, mark = auc, ep, "  * best"
+            torch.save({"state_dict": model.state_dict(), "epoch": ep, "val_auc": auc,
+                        "input_len": L, "eval_start": EVAL_START,
+                        "preprocess": "bandpass 1-20 Hz (butter 4, zero-phase), divide by max |amp| over ZNE",
+                        "components": "ZNE", "fs": C.FS}, ckpt)
+        C.log(f"  epoch {ep:3d}/{epochs}  loss {h['train_loss']:.4f}  val AUC {auc:.4f}  "
+              f"({h['sec']:.0f} s){mark}")
+        if ep - best_ep >= patience:
+            C.log(f"  early stop: no val improvement for {patience} epochs")
+            break
+    model.load_state_dict(torch.load(ckpt, map_location=dev, weights_only=False)["state_dict"])
+    C.log(f"  best epoch {best_ep}, val AUC {best_auc:.4f}")
+    return model
+
+
+def eval_asia(model, Xd, meta, dev, exp, out, rows, dist_rows):
+    va = np.where(meta.split == "val")[0]
+    te = np.where(meta.split == "test")[0]
+    pv, pt = predict(model, Xd, va, dev), predict(model, Xd, te, dev)
+    thr = C.best_threshold(meta.label.values[va], pv)
+    rows += C.evaluate(meta.iloc[va], pv, thr, exp, "asia_val")
+    rows += C.evaluate(meta.iloc[te], pt, thr, exp, "asia_test")
+    dist_rows += C.by_distance(meta.iloc[te], pt, thr, exp, "asia_test")
+    C.save_predictions(meta.iloc[te], pt, os.path.join(out, "predictions_test.csv"))
+
+
+def finish(out, exp, rows, dist_rows, cfg):
+    met = pd.DataFrame(rows)
+    met.to_csv(os.path.join(out, "metrics.csv"), index=False)
+    if dist_rows:
+        pd.DataFrame(dist_rows).to_csv(os.path.join(out, "by_distance.csv"), index=False)
+    with open(os.path.join(out, "config.json"), "w") as f:
+        json.dump(cfg, f, indent=2, default=str)
+    show = met[met.subset == "all"][["data", "level", "auc", "bal_acc", "f1_expl"]].round(4)
+    print(show.to_string(index=False), flush=True)
+    open(os.path.join(out, "DONE"), "w").close()
+    C.log(f"{exp} finished -> {out}")
+
+
+# --------------------------------------------------------------------------- main
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("exps", nargs="*", default=["all"])
+    ap.add_argument("--quick", action="store_true", help="tiny run to test the code (results_quick/)")
+    ap.add_argument("--epochs", type=int, default=40, help="max epochs for scratch and pretraining")
+    ap.add_argument("--ft-epochs", type=int, default=30, help="max epochs for fine-tuning")
+    ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--ft-lr", type=float, default=3e-4)
+    ap.add_argument("--batch", type=int, default=256)
+    ap.add_argument("--patience", type=int, default=8)
+    ap.add_argument("--eq-keep", type=float, default=1.0,
+                    help="fraction of Asia train earthquake events to keep (undersampling); default all")
+    ap.add_argument("--seeds", default="0", help="comma list of random seeds, e.g. 0,1,2")
+    ap.add_argument("--fracs", default="1",
+                    help="comma list of fractions of Asia train events to use (learning curves), e.g. 0.05,0.1")
+    ap.add_argument("--force", action="store_true", help="re-run experiments that are already DONE")
+    a = ap.parse_args()
+
+    exps = a.exps
+    if exps == ["all"]:
+        exps = ["scratch"] + [f"{k}_{s}" for s in C.PNW_SETS for k in ("pre", "ft")]
+    seeds = [int(x) for x in a.seeds.split(",")]
+    fracs = [float(x) for x in a.fracs.split(",")]
+    if a.quick:
+        C.RESULTS = os.path.join(C.HERE, "results_quick")
+        a.epochs, a.ft_epochs, a.batch = 2, 2, 64
+
+    dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    torch.backends.cudnn.benchmark = True
+    C.log(f"device {dev}" + (f" ({torch.cuda.get_device_name(0)})" if dev.type == "cuda" else ""),
+          f"| experiments: {' '.join(exps)} | seeds {seeds} | fractions {fracs}")
+
+    # Asia: loaded once, kept on the GPU
+    meta_a, Xa = C.load_asia(limit_per_year=300 if a.quick else 0)
+    C.log("preprocessing Asia ...")
+    C.preprocess(Xa)
+    Xa_d = torch.from_numpy(Xa).to(dev)
+    del Xa
+    y_a = meta_a.label.values.astype(int)
+    va_a = np.where(meta_a.split == "val")[0]
+
+    state = {"meta_p": None, "Xp_d": None}
+    for seed in seeds:
+        for frac in fracs:
+            keep = C.undersample_eq(meta_a, a.eq_keep, seed)
+            tr_a = np.where((meta_a.split == "train").values & keep)[0]
+            tr_a = C.subsample_events(meta_a, tr_a, frac, seed)
+            # fewer training examples -> more (shorter) epochs, so the number of updates stays reasonable
+            scale = 1.0 / math.sqrt(frac)
+            ep_s, ep_ft, pat = (round(a.epochs * scale), round(a.ft_epochs * scale), round(a.patience * scale))
+            for exp in exps:
+                run_one(exp, seed, frac, a, dev, meta_a, Xa_d, y_a, tr_a, va_a, state, ep_s, ep_ft, pat)
+    C.summarize()
+
+
+def run_name(exp, seed, frac, eq_keep):
+    n = exp
+    if not exp.startswith("pre_"):                    # pretraining does not use Asia labels
+        if eq_keep < 1:
+            n += f"_eqkeep{eq_keep:g}"
+        if frac < 1:
+            n += f"_f{frac:g}"
+    if seed != 0:
+        n += f"_s{seed}"
+    return n
+
+
+def run_one(exp, seed, frac, a, dev, meta_a, Xa_d, y_a, tr_a, va_a, state, ep_s, ep_ft, pat):
+    name = run_name(exp, seed, frac, a.eq_keep)
+    out = os.path.join(C.RESULTS, name)
+    if os.path.exists(os.path.join(out, "DONE")) and not a.force:
+        C.log(f"{name}: already done, skipping")
+        return
+    C.log(f"===== {name}  (Asia train {len(tr_a)} traces, expl {y_a[tr_a].sum()})")
+    torch.manual_seed(seed)
+    rows, dist_rows = [], []
+    cfg = vars(a).copy()
+    cfg.update(experiment=name, seed=seed, frac=frac, asia_train_traces=len(tr_a))
+
+    if exp == "scratch":
+        os.makedirs(out, exist_ok=True)
+        model = SeisCNN().to(dev)
+        C.log(f"  parameters: {sum(p.numel() for p in model.parameters()):,}")
+        model = fit(model, Xa_d, y_a, tr_a, va_a, dev, out, a, a.lr, ep_s, pat, seed)
+        eval_asia(model, Xa_d, meta_a, dev, name, out, rows, dist_rows)
+
+    elif exp.startswith("pre_"):
+        s = exp.split("_")[1]
+        os.makedirs(out, exist_ok=True)
+        if state["meta_p"] is None:
+            meta_p, Xp = C.load_pnw(limit=1500 if a.quick else 0, seed=0)
+            C.log("preprocessing PNW ...")
+            C.preprocess(Xp)
+            state["meta_p"], state["Xp_d"] = meta_p, torch.from_numpy(Xp).to(dev)
+            del Xp
+        meta_p, Xp_d = state["meta_p"], state["Xp_d"]
+        in_set = meta_p[f"set_{s}"].values.astype(bool)
+        tr_p = np.where(in_set & (meta_p.split == "train").values)[0]
+        va_p = np.where(in_set & (meta_p.split == "val").values)[0]
+        y_p = meta_p.label.values.astype(int)
+        C.log(f"  PNW set {s}: train {len(tr_p)} (expl {y_p[tr_p].sum()}), val {len(va_p)}")
+        cfg.update(pnw_set=s, pnw_train=len(tr_p), pnw_val=len(va_p))
+        model = SeisCNN().to(dev)
+        model = fit(model, Xp_d, y_p, tr_p, va_p, dev, out, a, a.lr, a.epochs, a.patience, seed)
+        pv = predict(model, Xp_d, va_p, dev)
+        thr = C.best_threshold(y_p[va_p], pv)
+        rows += [r for r in C.evaluate(meta_p.iloc[va_p], pv, thr, name, "pnw_val") if r["subset"] == "all"]
+        zs = name.replace(exp, exp + "_zeroshot") if seed else name + "_zeroshot"
+        eval_asia(model, Xa_d, meta_a, dev, zs, out, rows, dist_rows)
+
+    elif exp.startswith("ft_"):
+        s = exp.split("_")[1]
+        if s == "SSL":
+            src = os.path.join(C.RESULTS, "ssl", "encoder.pt")
+        else:
+            src = os.path.join(C.RESULTS, f"pre_{s}" + (f"_s{seed}" if seed else ""), "model_best.pt")
+        if not os.path.exists(src):
+            C.log(f"  {src} not found: run the pretraining first. Skipping {name}.")
+            return
+        os.makedirs(out, exist_ok=True)
+        model = SeisCNN().to(dev)
+        model.load_state_dict(torch.load(src, map_location=dev, weights_only=False)["state_dict"])
+        if s == "SSL":
+            model.head[1].reset_parameters()              # SSL encoder has no trained classifier
+        cfg.update(init_from=src)
+        model = fit(model, Xa_d, y_a, tr_a, va_a, dev, out, a, a.ft_lr, ep_ft, pat, seed)
+        eval_asia(model, Xa_d, meta_a, dev, name, out, rows, dist_rows)
+    else:
+        C.log(f"unknown experiment {exp}")
+        return
+
+    finish(out, name, rows, dist_rows, cfg)
+    if dev.type == "cuda":
+        torch.cuda.empty_cache()
+
+
+if __name__ == "__main__":
+    main()
