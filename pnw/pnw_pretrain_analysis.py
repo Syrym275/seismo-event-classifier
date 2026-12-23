@@ -230,6 +230,8 @@ cands = {
     "D_diverse_1x": pd.concat([exp, diverse_eq(eq_dedup, n_ex_ev)]),
     "E_diverse_1.5x_BH_HH": None,
 }
+# Repeat the diversity selection within A's BH/HH pool; do not filter C.
+# This preserves E's original event selection and the associated experiment results.
 e = base[base.band.isin(["BH", "HH"])]
 ee, ex2 = e[e.cls == "earthquake"], e[e.cls == "explosion"]
 cands["E_diverse_1.5x_BH_HH"] = pd.concat([ex2, diverse_eq(cap_per_group(ee, "seq", 5), int(1.5 * ex2.event_id.nunique()))])
@@ -254,7 +256,9 @@ B_dedup_swarms        A, but max 5 events per earthquake swarm/sequence. Removes
 C_diverse_1.5x        all explosions + 1.5x as many earthquake EVENTS, spread over distance x magnitude x year bins
                       (rare far/large/old bins kept fully, common close/small bins capped).
 D_diverse_1x          same as C but 1:1.
-E_diverse_1.5x_BH_HH  C restricted to broadband BH/HH channels (closest to the Central Asia instruments).
+E_diverse_1.5x_BH_HH  independently reselect diverse earthquake events from A limited to BH/HH, keeping its explosions.
+                      Uses the C-style 1.5x event target; E is not necessarily a subset of C.
+                      Comparing C and E changes both channel coverage and the sampled event population.
 """ % args.max_per_event)
 with open(os.path.join(args.out, "report.txt"), "w", encoding="utf-8") as f:
     f.write("\n".join(rep))

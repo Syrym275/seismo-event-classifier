@@ -171,4 +171,6 @@ B_dedup_swarms        A, but max 5 events per earthquake swarm/sequence. Removes
 C_diverse_1.5x        all explosions + 1.5x as many earthquake EVENTS, spread over distance x magnitude x year bins
                       (rare far/large/old bins kept fully, common close/small bins capped).
 D_diverse_1x          same as C but 1:1.
-E_diverse_1.5x_BH_HH  C restricted to broadband BH/HH channels (closest to the Central Asia instruments).
+E_diverse_1.5x_BH_HH  independently reselect diverse earthquake events from A limited to BH/HH, keeping its explosions.
+                      Uses the C-style 1.5x event target; E is not necessarily a subset of C.
+                      Comparing C and E changes both channel coverage and the sampled event population.

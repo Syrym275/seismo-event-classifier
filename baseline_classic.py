@@ -14,6 +14,7 @@ Distance is only used to place the S window (predicted S-P time).
   python baseline_classic.py              # full run (about 10-20 min on CPU)
   python baseline_classic.py --quick      # tiny test
 Outputs: results/classic/{metrics.csv, by_distance.csv, predictions_test.csv, feature_importance.csv, features.csv.gz}
+The rule prediction column is a log10 P/S score, not an explosion probability.
 """
 import argparse
 import os
@@ -91,6 +92,15 @@ def features(meta, X, chunk=4096):
     return pd.concat(out, ignore_index=True)
 
 
+def rule_scores(feature, train):
+    """Fill missing P/S scores using only the finite training scores."""
+    scores = feature.replace([np.inf, -np.inf], np.nan)
+    median = scores.loc[train].median()
+    if not np.isfinite(median):
+        raise ValueError("P/S rule needs at least one finite training score")
+    return scores.fillna(median).to_numpy()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true", help="tiny run to test the code")
@@ -137,10 +147,12 @@ def main():
 
     # one-feature rule: higher P/S on Z at 4-8 Hz -> explosion
     rule = "PS_Z_4-8Hz"
-    s = F[rule].fillna(F[rule].median()).values
+    s = rule_scores(F[rule], tr)
     thr = C.best_threshold(y[va], s[va])
     name = f"{exp}_rule_PS_Z_4-8Hz"
     rows += C.evaluate(meta[va], s[va], thr, name, "asia_val") + C.evaluate(meta[te], s[te], thr, name, "asia_test")
+    dist_rows += C.by_distance(meta[te], s[te], thr, name, "asia_test")
+    pred["score_rule_PS_Z_4-8Hz"] = s[te]
 
     for mname, mdl in models.items():
         C.log(f"training {mname} ...")
