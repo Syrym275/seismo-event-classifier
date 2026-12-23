@@ -1,0 +1,5 @@
+dataset,cls,0.1,0.25,0.5,0.75,0.9
+Asia,earthquake,0.0,0.0,6.85,15.0,27.0
+Asia,explosion,0.0,0.0,0.0,0.0,0.0
+PNW,earthquake,0.72,3.83,9.83,17.84,23.96
+PNW,explosion,-1.15,-0.8,-0.54,-0.36,-0.21

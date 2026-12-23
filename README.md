@@ -104,9 +104,10 @@ All tables are in `results_spark/analysis/` and `results_spark3/analysis/`, all 
 | `check_asia_dataset.py` | quality checks for one year of the Asia dataset |
 | `eda_dataset.py` | analysis of labels, metadata, features and drift; writes the tables in `eda/` |
 | `show_example.py` | prints one real event with its traces |
-
-Still to be added through separate pull requests: the PNW analysis (`pnw/`) and the classic baseline
-(`baseline_classic.py`).
+| `baseline_classic.py` | 36 physics features, P/S rule, logistic regression and gradient boosting; trace, event and distance-band evaluation |
+| `pnw/analyze_pnw_metadata.py`, `pnw/compare_pnw_asia.py` | PNW metadata analysis and comparison with Central Asia |
+| `pnw/pnw_pretrain_analysis.py`, `pnw/extract_pnw_subset.py` | select pretraining sets A-E and extract P-aligned waveforms in the Asia format |
+| `pnw/compat_out/`, `pnw/pretrain_out/` | saved PNW comparison and candidate-selection tables; see [PNW guide](pnw/README.md) for reproduction |
 
 ## How to run
 ```

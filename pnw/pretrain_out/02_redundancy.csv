@@ -1,0 +1,3 @@
+cls,count,mean,std,min,50%,90%,max,traces_removed_by_cap,sequences,events_in_sequences_of_10plus,largest_sequence
+earthquake,27543.0,2.7,2.1,1.0,2.0,5.0,38.0,18207,19585.0,3156.0,448.0
+explosion,4714.0,1.8,1.1,1.0,1.0,3.0,11.0,552,4327.0,61.0,19.0

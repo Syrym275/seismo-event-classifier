@@ -1,0 +1,10 @@
+variable,cls,PNW_median,Asia_median,overlap,verdict
+dist_km,earthquake,23.0,119.85,0.3,DIFFERENT
+dist_km,explosion,41.33,221.61,0.33,DIFFERENT
+mag,earthquake,1.08,2.78,0.15,DIFFERENT
+mag,explosion,1.5,2.8,0.25,DIFFERENT
+depth_km,earthquake,9.83,6.85,0.63,partly similar
+depth_km,explosion,-0.54,0.0,0.99,similar
+local_hour,earthquake,11.95,12.23,0.96,similar
+local_hour,explosion,13.12,13.77,0.8,similar
+channel band,all,,,0.65,see channel_types.csv
