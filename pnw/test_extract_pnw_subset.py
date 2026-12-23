@@ -108,6 +108,99 @@ SEISBENCH_AVAILABLE = importlib.util.find_spec("seisbench") is not None
 
 @unittest.skipUnless(NUMERICAL_DEPS, "optional extraction dependencies are not installed")
 class ExtractionPreflightTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.sets_dir = self.root / "sets"
+        self.output = self.root / "output"
+        self.sets_dir.mkdir()
+        self.output.mkdir()
+        self.metadata = self.root / "source.csv"
+        self.metadata.write_text("trace_name\n\"block$0,:3,:400\"\n")
+        (self.sets_dir / "candidate_A_test.csv").write_text("trace_name\n\"block$0,:3,:400\"\n")
+        self.waveforms = self.root / "source.hdf5"
+        self.waveforms.write_bytes(b"source-waveforms")
+
+    def arguments(self):
+        return ["--metadata", str(self.metadata), "--sets", str(self.sets_dir),
+                "--waveforms", str(self.waveforms), "--out", str(self.output)]
+
+    def test_existing_outputs_are_preserved_for_full_and_limited_runs(self):
+        for filename in ("metadata.csv", "waveforms.hdf5", "extract_report.txt"):
+            path = self.output / filename
+            path.write_bytes(b"complete-existing-output")
+            for extra in ([], ["--limit", "1"]):
+                with self.subTest(filename=filename, extra=extra):
+                    result = subprocess.run([sys.executable, str(SCRIPT), *self.arguments(), *extra],
+                                            text=True, capture_output=True, check=False)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("Refusing to overwrite existing output files", result.stderr)
+                    self.assertIn("--overwrite", result.stderr)
+                    self.assertEqual(path.read_bytes(), b"complete-existing-output")
+                    self.assertEqual(self.waveforms.read_bytes(), b"source-waveforms")
+            path.unlink()
+
+    def test_sources_cannot_be_replaced_even_with_overwrite(self):
+        original_metadata = self.metadata
+        original_waveforms = self.waveforms
+        for filename in ("metadata.csv", "waveforms.hdf5"):
+            source = original_metadata if filename == "metadata.csv" else original_waveforms
+            destination = self.output / filename
+            destination.write_bytes(source.read_bytes())
+            if filename == "metadata.csv":
+                self.metadata = destination
+            else:
+                self.waveforms = destination
+            before = destination.read_bytes()
+            for extra in ([], ["--overwrite"]):
+                with self.subTest(filename=filename, extra=extra):
+                    with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(
+                            SystemExit, "Source files cannot be overwritten"):
+                        extractor.main([*self.arguments(), *extra])
+                    self.assertEqual(destination.read_bytes(), before)
+            self.metadata, self.waveforms = original_metadata, original_waveforms
+            destination.unlink()
+
+    def test_source_aliases_cannot_be_replaced_with_overwrite(self):
+        for link in (os.link, os.symlink):
+            destination = self.output / "waveforms.hdf5"
+            link(self.waveforms, destination)
+            with self.subTest(link=link.__name__):
+                with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(
+                        SystemExit, "Source files cannot be overwritten"):
+                    extractor.main([*self.arguments(), "--overwrite"])
+                self.assertEqual(destination.read_bytes(), b"source-waveforms")
+                self.assertEqual(self.waveforms.read_bytes(), b"source-waveforms")
+            destination.unlink()
+
+    def test_explicit_overwrite_passes_guard_without_early_deletion(self):
+        for filename in ("metadata.csv", "waveforms.hdf5", "extract_report.txt"):
+            (self.output / filename).write_bytes(b"existing-output")
+        with mock.patch("h5py.File", side_effect=RuntimeError("source-opened")) as open_source:
+            with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(RuntimeError, "source-opened"):
+                extractor.main([*self.arguments(), "--overwrite"])
+        open_source.assert_called_once_with(str(self.waveforms), "r")
+        for filename in ("metadata.csv", "waveforms.hdf5", "extract_report.txt"):
+            self.assertEqual((self.output / filename).read_bytes(), b"existing-output")
+
+    def test_malformed_trace_locations_preserve_outputs_with_overwrite(self):
+        for filename in ("metadata.csv", "waveforms.hdf5", "extract_report.txt"):
+            (self.output / filename).write_bytes(b"complete-existing-output")
+        for name in ("a", "block$not-a-row,:3,:400", "block$0,:3,::0", "block$0,1,:400"):
+            for path in (self.metadata, self.sets_dir / "candidate_A_test.csv"):
+                with path.open("w", newline="") as handle:
+                    writer = csv.writer(handle)
+                    writer.writerow(["trace_name"])
+                    writer.writerow([name])
+            with self.subTest(trace_name=name), mock.patch("h5py.File") as open_source:
+                with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(
+                        SystemExit, "Malformed trace location"):
+                    extractor.main([*self.arguments(), "--overwrite"])
+                open_source.assert_not_called()
+                for filename in ("metadata.csv", "waveforms.hdf5", "extract_report.txt"):
+                    self.assertEqual((self.output / filename).read_bytes(), b"complete-existing-output")
+
     def test_invalid_requests_preserve_existing_output(self):
         cases = {
             "missing": (["a"], {"set_A": ["a", "b"]}, "missing names"),
@@ -201,12 +294,28 @@ class ExtractionIntegrationTests(unittest.TestCase):
     def test_limit_is_a_smoke_test_even_if_it_covers_all_candidates(self):
         for limit in (1, 10):
             with self.subTest(limit=limit):
-                result = self.run_script("--limit", str(limit))
-                report = (self.output / "extract_report.txt").read_text()
+                output = self.root / f"smoke-{limit}"
+                result = self.run_script("--limit", str(limit), "--out", str(output))
+                report = (output / "extract_report.txt").read_text()
                 self.assertIn("SMOKE TEST PASSED", result.stdout)
                 self.assertIn("SMOKE TEST PASSED", report)
                 self.assertNotIn("VERIFIED", report)
                 self.assertNotIn("delete", report)
+
+    def test_replacing_a_complete_dataset_requires_explicit_overwrite(self):
+        import pandas as pd
+
+        self.run_script()
+        before = {name: (self.output / name).read_bytes()
+                  for name in ("metadata.csv", "waveforms.hdf5", "extract_report.txt")}
+        result = subprocess.run([sys.executable, str(SCRIPT), *self.arguments, "--limit", "1"],
+                                text=True, capture_output=True, check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Refusing to overwrite", result.stderr)
+        self.assertEqual({name: (self.output / name).read_bytes() for name in before}, before)
+        result = self.run_script("--limit", "1", "--overwrite")
+        self.assertIn("SMOKE TEST PASSED", result.stdout)
+        self.assertEqual(len(pd.read_csv(self.output / "metadata.csv")), 1)
 
     def test_verification_failure_writes_report_and_exits_nonzero(self):
         import pandas as pd

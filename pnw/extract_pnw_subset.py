@@ -7,7 +7,8 @@ Run (after the download finished), in D:\\seismo\\data\\pnw :
     python extract_pnw_subset.py
 Options:
     --waveforms comcat_waveforms.hdf5   --metadata comcat_metadata.csv   --sets pretrain_out
-    --out pnw_pretrain                  (output folder)
+    --out pnw_pretrain                  (output folder; existing files are protected)
+    --overwrite                         explicitly replace existing output files
     --rate 50                           target sampling rate (Hz)
     --before-p 15 --after-p 75          window around the P arrival (s) -> 90 s
     --keep-full                         keep the original 150 s @ 100 Hz instead (about 3x bigger)
@@ -97,12 +98,33 @@ def verification_message(ok, smoke_test):
     return "VERIFIED - all requested traces and set flags match; sampled waveforms passed checks."
 
 
+def output_paths(output_dir, source_paths, overwrite=False):
+    """Protect existing outputs and reject aliases of any input, including hard links."""
+    paths = [os.path.join(output_dir, name)
+             for name in ("metadata.csv", "waveforms.hdf5", "extract_report.txt")]
+    for output in paths:
+        for source in source_paths:
+            same = os.path.normcase(os.path.realpath(output)) == os.path.normcase(os.path.realpath(source))
+            if not same and os.path.exists(output) and os.path.exists(source):
+                same = os.path.samefile(output, source)
+            if same:
+                raise ValueError(f"Output path {output} refers to input {source}. "
+                                 "Source files cannot be overwritten; choose a different --out directory.")
+    existing = [path for path in paths if os.path.lexists(path)]
+    if existing and not overwrite:
+        raise ValueError("Refusing to overwrite existing output files: " + ", ".join(existing) + ". "
+                         "Choose a different --out directory (recommended for --limit), "
+                         "or pass --overwrite explicitly.")
+    return paths[0], paths[1]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--waveforms", default="comcat_waveforms.hdf5")
     ap.add_argument("--metadata", default="comcat_metadata.csv")
     ap.add_argument("--sets", default="pretrain_out")
     ap.add_argument("--out", default="pnw_pretrain")
+    ap.add_argument("--overwrite", action="store_true", help="explicitly replace existing output files")
     ap.add_argument("--rate", type=float, default=50)
     ap.add_argument("--before-p", type=float, default=15)
     ap.add_argument("--after-p", type=float, default=75)
@@ -117,7 +139,6 @@ def main(argv=None):
     import pandas as pd
     from scipy.signal import resample_poly
 
-    os.makedirs(args.out, exist_ok=True)
     t0 = time.time()
     log_lines = []
 
@@ -127,9 +148,19 @@ def main(argv=None):
         log_lines.append(str(s))
 
 
+    def parse_location(loc):
+        out = []
+        for part in loc.replace(" ", "").split(","):
+            bits = part.split(":")
+            conv = [int(b) if b != "" else None for b in bits]
+            out.append(conv[0] if len(bits) == 1 else slice(*conv))
+        return tuple(out)
+
+
     # ------------------------------------------------------------------ 1. which traces
     sets = {}
-    for f in sorted(glob.glob(os.path.join(args.sets, "candidate_*.csv"))):
+    candidate_files = sorted(glob.glob(os.path.join(args.sets, "candidate_*.csv")))
+    for f in candidate_files:
         name = os.path.basename(f)[len("candidate_"):-4]          # e.g. A_all_quality
         key = "set_" + name.split("_")[0]
         if key in sets:
@@ -154,6 +185,31 @@ def main(argv=None):
     expected_sets = {k: v.intersection(expected_names) for k, v in sets.items()}
     log(f"selected {len(sel):,} of {len(sets['set_A']):,} requested traces from metadata")
 
+    try:
+        if sel.trace_name.str.count(r"\$").ne(1).any():
+            raise ValueError("each trace name must contain one '$' separator")
+        sel["x_block"] = sel.trace_name.str.split("$").str[0]
+        sel["x_loc"] = sel.trace_name.str.split("$").str[1].fillna(":")
+        sel["x_row"] = sel.x_loc.str.split(",").str[0].astype(int)
+        if sel.x_block.eq("").any():
+            raise ValueError("the waveform block name is empty")
+        for location in sel.x_loc.unique():
+            parsed = parse_location(location)
+            if not 1 <= len(parsed) <= 3 or not isinstance(parsed[0], int):
+                raise ValueError(f"invalid row/slice selector {location!r}")
+            if any(not isinstance(part, slice) or part.step == 0 for part in parsed[1:]):
+                raise ValueError(f"invalid component/sample slices {location!r}")
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise SystemExit("Malformed trace location: " + str(exc) + ". "
+                         "Expected block$row[,component_slice,sample_slice].") from exc
+
+    try:
+        out_meta_path, out_wave_path = output_paths(
+            args.out, [args.metadata, args.waveforms, *candidate_files], args.overwrite)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
+    os.makedirs(args.out, exist_ok=True)
+
     # ------------------------------------------------------------------ 2. open source file
     src = h5py.File(args.waveforms, "r")
     df = {k: src["data_format"][k][()] for k in src["data_format"].keys()} if "data_format" in src else {}
@@ -164,15 +220,6 @@ def main(argv=None):
     log(f"source format: {df}  -> component order {src_order}, dimension order {dim_order}, {src_rate} Hz")
     if dim_order != "CW":
         raise SystemExit("Expected dimension order CW (components x samples).")
-
-
-    def parse_location(loc):
-        out = []
-        for part in loc.replace(" ", "").split(","):
-            bits = part.split(":")
-            conv = [int(b) if b != "" else None for b in bits]
-            out.append(conv[0] if len(bits) == 1 else slice(*conv))
-        return tuple(out)
 
 
     def comp_index(order_row):
@@ -191,15 +238,10 @@ def main(argv=None):
     n_before, n_after = int(args.before_p * rate), int(args.after_p * rate)
     win = n_before + n_after
 
-    out_meta_path = os.path.join(args.out, "metadata.csv")
-    out_wave_path = os.path.join(args.out, "waveforms.hdf5")
     for p in (out_meta_path, out_wave_path):
-        if os.path.exists(p):
+        if args.overwrite and os.path.lexists(p):
             os.remove(p)
 
-    sel["x_block"] = sel.trace_name.str.split("$").str[0]
-    sel["x_loc"] = sel.trace_name.str.split("$").str[1].fillna(":")
-    sel["x_row"] = sel.x_loc.str.split(",").str[0].astype(int)
     order_col = "trace_component_order" if "trace_component_order" in sel else None
 
     n_done, n_pad, n_bad = 0, 0, 0
