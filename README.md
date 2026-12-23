@@ -21,40 +21,85 @@ data/asia_2019/dataset/{metadata.csv, waveforms.hdf5}     (same for 2020-2023)
 data/pnw/pnw_pretrain/{metadata.csv, waveforms.hdf5}
 ```
 
-## Results (test year 2023, ROC-AUC, mean +/- std over 3 seeds)
-| Model | Event level | Trace level |
-|---|---|---|
-| CNN from scratch | 0.935 +/- 0.002 | 0.916 +/- 0.006 |
-| CNN, PNW pretraining (set C), then fine-tuning | 0.935 +/- 0.004 | 0.914 +/- 0.010 |
-| CNN, self-supervised pretraining, then fine-tuning | 0.928 +/- 0.004 | 0.904 +/- 0.004 |
-| Gradient boosting on 36 physics features (1 run) | 0.920 | 0.889 |
-| CNN trained on PNW only, no Asia data (set C) | 0.742 +/- 0.008 | 0.719 +/- 0.012 |
+## Results (test year 2023)
+Event-level ROC-AUC, mean +/- std over 3 seeds. Two versions of the test labels are shown, see "Label problem" below.
 
-Event-level ROC-AUC when only part of the Asia training events is used:
+| Model | Catalog labels | Without the 2 problem months | Trace level, catalog labels |
+|---|---|---|---|
+| **Waveform CNN + spectrogram CNN, averaged** | **0.942 +/- 0.001** | **0.969** | **0.933 +/- 0.003** |
+| Waveform CNN from scratch | 0.935 +/- 0.002 | 0.958 | 0.916 +/- 0.006 |
+| Waveform CNN, PNW pretraining (set C), then fine-tuning | 0.935 +/- 0.004 | 0.956 | 0.914 +/- 0.010 |
+| Spectrogram CNN from scratch | 0.931 +/- 0.003 | 0.960 | 0.922 +/- 0.004 |
+| Waveform CNN, self-supervised pretraining, then fine-tuning | 0.928 +/- 0.004 | 0.950 | 0.904 +/- 0.004 |
+| Gradient boosting on 36 physics features (1 run) | 0.920 | 0.942 | 0.889 |
+| Waveform CNN trained on PNW only, no Asia data (set C) | 0.742 +/- 0.008 | 0.757 | 0.719 +/- 0.012 |
+
+The combined model reaches a balanced accuracy of 0.90 and an F1 score of 0.89 for explosions (catalog labels, threshold
+chosen on 2022).
+
+![Model comparison](figures/08_model_comparison.png)
+
+### Label problem in January and December 2023
+The catalog very likely misses many mine blasts in two months of the test year. In December 2023, 109 events labeled
+"earthquake" within 15 km of known mines happened by day (8:00-20:00) and only 3 at night, while the number of labeled
+blasts fell from about 200 to 55. Real earthquakes do not follow working hours. The other 58 months of 2019-2023 look
+normal. This explains most of the score drop from 2022 (0.980) to 2023 (0.942).
+
+We noticed the problem through the model's most confident errors, but the rule that finds the months (near a mine and in
+working hours) uses no model output. **The scores with catalog labels stay our main result**; the second column shows how
+much the labels matter. Code: `label_audit.py`.
+
+![Label audit](figures/07_label_audit.png)
+
+### Regions the model has never seen
+We removed one region from training and tested on it. The control was trained on the same number of events, with the
+region included. Waveform CNN from scratch, event-level ROC-AUC without the 2 problem months:
+
+| Region | Region included | Region never seen |
+|---|---|---|
+| Kyrgyzstan | 0.944 | 0.774 |
+| Tajikistan (only 36 explosions) | 0.705 | 0.647 |
+| Kazakhstan | 0.884 | 0.551 |
+| Northern Xinjiang | 0.958 | 0.451 |
+
+**The model needs local training data.** In a new region it loses much of its skill, with or without PNW pretraining.
+
+### When does PNW pretraining help?
+Event-level ROC-AUC when only part of the Asia training events is used (catalog labels):
 
 | Share of Asia training events | Scratch | PNW pretraining | Self-supervised |
 |---|---|---|---|
 | 5% | 0.867 | **0.886** | 0.868 |
-| 10% | 0.885 | **0.894** | 0.873 |
+| 10% | 0.885 | 0.894 | 0.873 |
 | 25% | 0.910 | 0.906 | 0.907 |
 | 50% | 0.925 | 0.926 | 0.916 |
 | 100% | 0.935 | 0.935 | 0.928 |
 
-**What we see so far:** PNW pretraining helps when there are few local labels and makes no difference with the full
-training set. All tables are in `results_spark/analysis/`.
+The table shows the mean of 3 runs. When the predictions of the 3 runs are averaged first, the gain at 5% is +0.013 (95%
+interval +0.007 to +0.018). At 10% and above the interval includes zero, so the gain could be chance. Four other ways to
+fine-tune (smaller learning rate, frozen or slower early layers, only the last layer) were not better.
 
-**Limitations:** the same stations (and probably the same mines) appear in training and test years, so performance in
-new regions is not tested yet. Labels come from agency catalogs and many are marked "suspected". Mining blasts are
-recorded farther away than earthquakes, so we also report results per distance band.
+### Limitations
+- The model does not transfer to new regions, and the same stations and mines appear in training and test years.
+- Labels come from agency catalogs, and nearly all are marked "suspected". Besides the two problem months, single labels in
+  any year may be wrong.
+- Events below magnitude 2 are the hardest.
+- Mining blasts are recorded farther away than earthquakes, so we also report results per distance band.
+
+All tables are in `results_spark/analysis/` and `results_spark3/analysis/`, all figures in `figures/`.
 
 ## Code
 | File | What it does |
 |---|---|
 | `sd_common.py` | shared loading, splits, preprocessing and metrics (use it for every new model) |
-| `train_cnn.py` | CNN: scratch, PNW pretraining, fine-tuning, data fractions, seeds |
+| `train_cnn.py` | CNN training: scratch, PNW pretraining, fine-tuning modes, data fractions, seeds, unseen regions |
+| `spec_model.py` | the spectrogram CNN |
 | `ssl_pretrain.py` | self-supervised (SimCLR) pretraining on Asia waveforms |
-| `run_overnight.sh`, `run_heavy.sh` | run the experiment batches on a GPU machine |
-| `analyze_results.py` | summary tables from a results folder |
+| `run_overnight.sh`, `run_heavy.sh`, `run_batch3.sh` | run the experiment batches on a GPU machine |
+| `analyze_results.py`, `analyze_batch3.py` | summary tables from a results folder |
+| `ensemble_threshold.py` | threshold and metrics of the combined model |
+| `label_audit.py` | finds months with missing blast labels |
+| `figures/` | all figures, the scripts that draw them and a guide |
 | `download_asia.py` | builds one year of the Central Asia dataset: ISC events, station choice, FDSN download, 90 s cut at 50 Hz |
 | `check_asia_dataset.py` | quality checks for one year of the Asia dataset |
 | `eda_dataset.py` | analysis of labels, metadata, features and drift; writes the tables in `eda/` |
@@ -70,6 +115,8 @@ python train_cnn.py scratch --quick          # small test
 python train_cnn.py all --seeds 0,1,2        # scratch + pretraining and fine-tuning for all PNW sets
 python ssl_pretrain.py                       # self-supervised pretraining
 python train_cnn.py ft_SSL --seeds 0,1,2
+python train_cnn.py spec_scratch --seeds 0,1,2                 # spectrogram CNN
+python train_cnn.py scratch --holdout kz,kg,xj,tj --seeds 0,1,2   # unseen regions; add --control for the control
 python analyze_results.py results
 ```
 Results are written to `results/<experiment>/`. Finished experiments are skipped; use `--force` to repeat them.
@@ -89,8 +136,10 @@ history.
 | 3 Dec | Classic baseline; first CNN, pretraining and fine-tuning runs |
 | 4-5 Dec | 3 seeds, self-supervised pretraining, learning curves, earthquake undersampling |
 | 7 Dec | Analysis of labels, metadata and features |
+| 19 Dec | Unseen regions, fine-tuning modes, spectrogram CNN |
+| 23 Dec | Combined model evaluated, label problem found, figures |
 
-**Next:** comparison with the published QuakeXNet model, error analysis, API service.
+**Next:** comparison with the published QuakeXNet model, API service.
 
 ## Data sources
 - ISC Bulletin, International Seismological Centre

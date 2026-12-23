@@ -1,0 +1,7 @@
+model,n_seeds,auc_event,auc_event_std,auc_trace,auc_trace_std,vs_scratch_ci_low,vs_scratch_ci_high
+scratch,3,0.9347,0.0017,0.9155,0.0059,,
+ft_C,3,0.9345,0.0035,0.9138,0.0097,-0.0023,0.0028
+spec_scratch,3,0.9307,0.0026,0.922,0.0035,-0.0099,-0.0023
+spec_ft_C,3,0.9338,0.0021,0.9276,0.0029,-0.0067,0.0005
+scratch+spec_scratch,3,0.9419,0.0006,0.933,0.0032,0.001,0.005
+ft_C+spec_ft_C,3,0.942,0.0007,0.9333,0.0039,0.0003,0.0056

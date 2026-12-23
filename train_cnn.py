@@ -1,5 +1,5 @@
 """
-train_cnn.py - CNN experiments on raw waveforms (same model for all of them).
+train_cnn.py - CNN experiments on waveforms.
 
 Experiments (names = result folders in results/):
   scratch      train on Asia only (train 2019-2021, validate 2022, test 2023)
@@ -13,7 +13,23 @@ Experiments (names = result folders in results/):
   python train_cnn.py scratch ft_C ft_SSL --fracs 0.05,0.1,0.25,0.5 --seeds 0,1,2   # learning curves
   ft_SSL       fine-tune the self-supervised encoder from ssl_pretrain.py (results/ssl/encoder.pt)
 
-Result folder names: <exp>[_eqkeep<k>][_f<fraction>][_s<seed>]  (seed 0 and fraction 1 have no suffix).
+Other ways to fine-tune (add the name after the set): ft_C_lowlr, ft_C_freeze, ft_C_head, ft_C_layerwise
+  lowlr      all layers, 10x smaller learning rate (3e-5)
+  freeze     stem and first 3 blocks stay as pretrained, the rest is trained
+  head       only the last layer is trained
+  layerwise  every layer is trained, each earlier layer with half the learning rate of the next one
+  scratch_lowlr   scratch with the fine-tuning learning rate (3e-4), so scratch also gets a second setting
+
+Second model type (2D CNN on spectrograms, spec_model.py): spec_scratch, spec_pre_C, spec_ft_C
+
+Unseen regions (REGIONS below):
+  python train_cnn.py scratch --holdout kz,kg,xj,tj             # train and validate WITHOUT the region, test on it
+  python train_cnn.py scratch --holdout kz,kg,xj,tj --control   # same training size, but the region is included
+The control drops as many random events per class as the holdout does. Holdout minus control is therefore the effect
+of never having seen the region, not of having less data. Both are tested on the region's 2023 events.
+
+Result folder names: <exp>[_no-<region> or _ctl-<region>][_eqkeep<k>][_f<fraction>][_s<seed>]
+(seed 0 and fraction 1 have no suffix).
 ft_<S> with seed k starts from pre_<S>_s<k> (pretraining with the same seed).
 Each experiment folder: model_best.pt, history.csv, metrics.csv, by_distance.csv, predictions_test.csv, config.json
 
@@ -34,10 +50,19 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 import sd_common as C
+from spec_model import SpecCNN
 
 L = 4000                      # 80 s input window
 MAX_SHIFT = C.NSAMP - L       # random start 0..500 samples during training
 EVAL_START = MAX_SHIFT // 2   # P at 10 s in the evaluation window
+
+REGIONS = {                   # groups of Flinn-Engdahl regions (column source_region)
+    "kz": ["EASTERN KAZAKHSTAN", "CENTRAL KAZAKHSTAN", "WESTERN KAZAKHSTAN"],
+    "kg": ["KYRGYZSTAN", "LAKE ISSYK-KUL REGION", "KYRGYZSTAN-XINJIANG BORDER REG."],
+    "xj": ["NORTHERN XINJIANG, CHINA", "KAZAKHSTAN-XINJIANG BORDER REG."],
+    "tj": ["TAJIKISTAN"],
+}
+FT_MODES = ("lowlr", "freeze", "head", "layerwise")
 
 
 # --------------------------------------------------------------------------- model
@@ -105,20 +130,38 @@ def predict(model, Xd, idx_np, dev, bs=1024):
     return np.concatenate(out) if out else np.zeros(0)
 
 
-def fit(model, Xd, y, tr_idx, va_idx, dev, out, a, lr, epochs, patience, seed):
+def finetune_setup(model, mode, lr):
+    """-> (optimizer parameter groups, their max learning rates, frozen modules) for a fine-tuning mode."""
+    layers = [model.stem, *model.blocks, model.head]
+    if mode == "lowlr":
+        return [{"params": list(model.parameters())}], [lr / 10], []
+    if mode == "layerwise":
+        n = len(layers)
+        return [{"params": list(m.parameters())} for m in layers], [lr * 0.5 ** (n - 1 - i) for i in range(n)], []
+    n_frozen = {"freeze": 4, "head": len(layers) - 1}[mode]            # freeze = stem + 3 blocks
+    for m in layers[:n_frozen]:
+        m.requires_grad_(False)
+    params = [p for m in layers[n_frozen:] for p in m.parameters()]
+    return [{"params": params}], [1e-3 if mode == "head" else lr], layers[:n_frozen]
+
+
+def fit(model, Xd, y, tr_idx, va_idx, dev, out, a, lr, epochs, patience, seed, setup=None):
     from sklearn.metrics import roc_auc_score
     rng = np.random.default_rng(seed)
     torch.manual_seed(seed)
     yd = torch.as_tensor(y, dtype=torch.float32, device=dev)
     pos = y[tr_idx].mean()
     pos_weight = torch.tensor((1 - pos) / pos, device=dev)        # balanced loss
-    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-2)
+    groups, max_lr, frozen = setup if setup else (model.parameters(), lr, [])
+    opt = torch.optim.AdamW(groups, lr=lr, weight_decay=1e-2)
     steps = math.ceil(len(tr_idx) / a.batch)
-    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=lr, total_steps=epochs * steps, pct_start=0.1)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=max_lr, total_steps=epochs * steps, pct_start=0.1)
     best_auc, best_ep, hist = -1.0, 0, []
     ckpt = os.path.join(out, "model_best.pt")
     for ep in range(1, epochs + 1):
         model.train()
+        for m in frozen:
+            m.eval()                                              # frozen layers keep their pretrained BatchNorm
         perm = rng.permutation(tr_idx)
         t0, tot, n = time.time(), torch.zeros((), device=dev), 0
         for i in range(0, len(perm), a.batch):
@@ -140,7 +183,7 @@ def fit(model, Xd, y, tr_idx, va_idx, dev, out, a, lr, epochs, patience, seed):
         pv = predict(model, Xd, va_idx, dev)
         auc = roc_auc_score(y[va_idx], pv)
         h = {"epoch": ep, "train_loss": float(tot) / max(n, 1), "val_auc": auc,
-             "lr": sched.get_last_lr()[0], "sec": time.time() - t0}
+             "lr": max(sched.get_last_lr()), "sec": time.time() - t0}
         hist.append(h)
         pd.DataFrame(hist).to_csv(os.path.join(out, "history.csv"), index=False)
         mark = ""
@@ -169,6 +212,36 @@ def eval_asia(model, Xd, meta, dev, exp, out, rows, dist_rows):
     rows += C.evaluate(meta.iloc[te], pt, thr, exp, "asia_test")
     dist_rows += C.by_distance(meta.iloc[te], pt, thr, exp, "asia_test")
     C.save_predictions(meta.iloc[te], pt, os.path.join(out, "predictions_test.csv"))
+
+
+def eval_region(model, Xd, meta, in_region, va_idx, dev, exp, out, rows, dist_rows):
+    """Test 2023 inside the held-out region ("region_test") and outside it ("other_test")."""
+    pv = predict(model, Xd, va_idx, dev)
+    thr = C.best_threshold(meta.label.values[va_idx], pv)
+    rows += C.evaluate(meta.iloc[va_idx], pv, thr, exp, "other_val")
+    is_test = (meta.split == "test").values
+    for sel, data_name in ((is_test & in_region, "region_test"), (is_test & ~in_region, "other_test")):
+        te = np.where(sel)[0]
+        pt = predict(model, Xd, te, dev)
+        rows += C.evaluate(meta.iloc[te], pt, thr, exp, data_name)
+        if data_name == "region_test":
+            dist_rows += C.by_distance(meta.iloc[te], pt, thr, exp, data_name)
+            C.save_predictions(meta.iloc[te], pt, os.path.join(out, "predictions_test.csv"))
+
+
+def holdout_split(meta, tr, va, region, control, seed):
+    """Training and validation indices for an unseen-region run (or its same-size control)."""
+    in_region = meta.source_region.isin(REGIONS[region]).values
+    va_out = va[~in_region[va]]                        # validation never contains the region, in both cases
+    if not control:
+        return tr[~in_region[tr]], va_out, in_region
+    rng = np.random.default_rng(2000 + seed)
+    ev = meta.iloc[tr].assign(in_region=in_region[tr]).drop_duplicates("event_id")
+    drop = set()
+    for lab in (0, 1):
+        e = ev[ev.label == lab]
+        drop |= set(rng.choice(e.event_id.values, size=int(e.in_region.sum()), replace=False))
+    return tr[~meta.event_id.iloc[tr].isin(drop).values], va_out, in_region
 
 
 def finish(out, exp, rows, dist_rows, cfg):
@@ -200,6 +273,8 @@ def main():
     ap.add_argument("--seeds", default="0", help="comma list of random seeds, e.g. 0,1,2")
     ap.add_argument("--fracs", default="1",
                     help="comma list of fractions of Asia train events to use (learning curves), e.g. 0.05,0.1")
+    ap.add_argument("--holdout", default="", help="comma list of regions to hold out: " + ",".join(REGIONS))
+    ap.add_argument("--control", action="store_true", help="with --holdout: same-size control that includes the region")
     ap.add_argument("--force", action="store_true", help="re-run experiments that are already DONE")
     a = ap.parse_args()
 
@@ -208,6 +283,13 @@ def main():
         exps = ["scratch"] + [f"{k}_{s}" for s in C.PNW_SETS for k in ("pre", "ft")]
     seeds = [int(x) for x in a.seeds.split(",")]
     fracs = [float(x) for x in a.fracs.split(",")]
+    regions = a.holdout.split(",") if a.holdout else [None]
+    if not set(regions) <= {None, *REGIONS}:
+        ap.error(f"--holdout must be from {','.join(REGIONS)}")
+    if a.control and not a.holdout:
+        ap.error("--control needs --holdout")
+    if a.holdout and any("pre_" in e for e in exps):
+        ap.error("pretraining does not use Asia labels: run it without --holdout")
     if a.quick:
         C.RESULTS = os.path.join(C.HERE, "results_quick")
         a.epochs, a.ft_epochs, a.batch = 2, 2, 64
@@ -231,18 +313,28 @@ def main():
         for frac in fracs:
             keep = C.undersample_eq(meta_a, a.eq_keep, seed)
             tr_a = np.where((meta_a.split == "train").values & keep)[0]
+            n_full = len(tr_a)
             tr_a = C.subsample_events(meta_a, tr_a, frac, seed)
-            # fewer training examples -> more (shorter) epochs, so the number of updates stays reasonable
-            scale = 1.0 / math.sqrt(frac)
-            ep_s, ep_ft, pat = (round(a.epochs * scale), round(a.ft_epochs * scale), round(a.patience * scale))
-            for exp in exps:
-                run_one(exp, seed, frac, a, dev, meta_a, Xa_d, y_a, tr_a, va_a, state, ep_s, ep_ft, pat)
+            for region in regions:
+                tr, va, in_region, share = tr_a, va_a, None, frac
+                if region:
+                    # epochs depend on the holdout's size, so the control gets exactly the same schedule
+                    share = len(holdout_split(meta_a, tr_a, va_a, region, False, seed)[0]) / n_full
+                    tr, va, in_region = holdout_split(meta_a, tr_a, va_a, region, a.control, seed)
+                # fewer training examples -> more (shorter) epochs, so the number of updates stays reasonable
+                scale = 1.0 / math.sqrt(share)
+                ep_s, ep_ft, pat = (round(a.epochs * scale), round(a.ft_epochs * scale), round(a.patience * scale))
+                for exp in exps:
+                    run_one(exp, seed, frac, a, dev, meta_a, Xa_d, y_a, tr, va, state, ep_s, ep_ft, pat,
+                            region, in_region)
     C.summarize()
 
 
-def run_name(exp, seed, frac, eq_keep):
+def run_name(exp, seed, frac, eq_keep, region=None, control=False):
     n = exp
-    if not exp.startswith("pre_"):                    # pretraining does not use Asia labels
+    if "pre_" not in exp:                             # pretraining does not use Asia labels
+        if region:
+            n += f"_{'ctl' if control else 'no'}-{region}"
         if eq_keep < 1:
             n += f"_eqkeep{eq_keep:g}"
         if frac < 1:
@@ -252,8 +344,9 @@ def run_name(exp, seed, frac, eq_keep):
     return n
 
 
-def run_one(exp, seed, frac, a, dev, meta_a, Xa_d, y_a, tr_a, va_a, state, ep_s, ep_ft, pat):
-    name = run_name(exp, seed, frac, a.eq_keep)
+def run_one(exp, seed, frac, a, dev, meta_a, Xa_d, y_a, tr_a, va_a, state, ep_s, ep_ft, pat,
+            region=None, in_region=None):
+    name = run_name(exp, seed, frac, a.eq_keep, region, a.control)
     out = os.path.join(C.RESULTS, name)
     if os.path.exists(os.path.join(out, "DONE")) and not a.force:
         C.log(f"{name}: already done, skipping")
@@ -261,15 +354,27 @@ def run_one(exp, seed, frac, a, dev, meta_a, Xa_d, y_a, tr_a, va_a, state, ep_s,
     C.log(f"===== {name}  (Asia train {len(tr_a)} traces, expl {y_a[tr_a].sum()})")
     torch.manual_seed(seed)
     rows, dist_rows = [], []
-    cfg = vars(a).copy()
-    cfg.update(experiment=name, seed=seed, frac=frac, asia_train_traces=len(tr_a))
+    full_exp, arch, prefix = exp, SeisCNN, ""
+    if exp.startswith("spec_"):
+        exp, arch, prefix = exp[5:], SpecCNN, "spec_"
 
-    if exp == "scratch":
+    def test(model, label):
+        if region:
+            eval_region(model, Xa_d, meta_a, in_region, va_a, dev, label, out, rows, dist_rows)
+        else:
+            eval_asia(model, Xa_d, meta_a, dev, label, out, rows, dist_rows)
+
+    cfg = vars(a).copy()
+    cfg.update(experiment=name, seed=seed, frac=frac, asia_train_traces=len(tr_a), asia_val_traces=len(va_a),
+               arch=arch.__name__, region=region)
+
+    if exp in ("scratch", "scratch_lowlr"):
         os.makedirs(out, exist_ok=True)
-        model = SeisCNN().to(dev)
+        model = arch().to(dev)
         C.log(f"  parameters: {sum(p.numel() for p in model.parameters()):,}")
-        model = fit(model, Xa_d, y_a, tr_a, va_a, dev, out, a, a.lr, ep_s, pat, seed)
-        eval_asia(model, Xa_d, meta_a, dev, name, out, rows, dist_rows)
+        model = fit(model, Xa_d, y_a, tr_a, va_a, dev, out, a,
+                    a.ft_lr if exp.endswith("lowlr") else a.lr, ep_s, pat, seed)
+        test(model, name)
 
     elif exp.startswith("pre_"):
         s = exp.split("_")[1]
@@ -287,31 +392,35 @@ def run_one(exp, seed, frac, a, dev, meta_a, Xa_d, y_a, tr_a, va_a, state, ep_s,
         y_p = meta_p.label.values.astype(int)
         C.log(f"  PNW set {s}: train {len(tr_p)} (expl {y_p[tr_p].sum()}), val {len(va_p)}")
         cfg.update(pnw_set=s, pnw_train=len(tr_p), pnw_val=len(va_p))
-        model = SeisCNN().to(dev)
+        model = arch().to(dev)
         model = fit(model, Xp_d, y_p, tr_p, va_p, dev, out, a, a.lr, a.epochs, a.patience, seed)
         pv = predict(model, Xp_d, va_p, dev)
         thr = C.best_threshold(y_p[va_p], pv)
         rows += [r for r in C.evaluate(meta_p.iloc[va_p], pv, thr, name, "pnw_val") if r["subset"] == "all"]
-        zs = name.replace(exp, exp + "_zeroshot") if seed else name + "_zeroshot"
+        zs = name.replace(full_exp, full_exp + "_zeroshot") if seed else name + "_zeroshot"
         eval_asia(model, Xa_d, meta_a, dev, zs, out, rows, dist_rows)
 
     elif exp.startswith("ft_"):
-        s = exp.split("_")[1]
+        s, mode = (exp.split("_") + [None])[1:3]
+        if mode not in (None, *FT_MODES):
+            C.log(f"unknown fine-tuning mode {mode}")
+            return
         if s == "SSL":
             src = os.path.join(C.RESULTS, "ssl", "encoder.pt")
         else:
-            src = os.path.join(C.RESULTS, f"pre_{s}" + (f"_s{seed}" if seed else ""), "model_best.pt")
+            src = os.path.join(C.RESULTS, f"{prefix}pre_{s}" + (f"_s{seed}" if seed else ""), "model_best.pt")
         if not os.path.exists(src):
             C.log(f"  {src} not found: run the pretraining first. Skipping {name}.")
             return
         os.makedirs(out, exist_ok=True)
-        model = SeisCNN().to(dev)
+        model = arch().to(dev)
         model.load_state_dict(torch.load(src, map_location=dev, weights_only=False)["state_dict"])
         if s == "SSL":
             model.head[1].reset_parameters()              # SSL encoder has no trained classifier
-        cfg.update(init_from=src)
-        model = fit(model, Xa_d, y_a, tr_a, va_a, dev, out, a, a.ft_lr, ep_ft, pat, seed)
-        eval_asia(model, Xa_d, meta_a, dev, name, out, rows, dist_rows)
+        cfg.update(init_from=src, ft_mode=mode or "all layers")
+        setup = finetune_setup(model, mode, a.ft_lr) if mode else None
+        model = fit(model, Xa_d, y_a, tr_a, va_a, dev, out, a, a.ft_lr, ep_ft, pat, seed, setup)
+        test(model, name)
     else:
         C.log(f"unknown experiment {exp}")
         return

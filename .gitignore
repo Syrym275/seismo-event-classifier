@@ -13,6 +13,10 @@ results_spark/**
 !results_spark/summary_mean.csv
 !results_spark/analysis/
 !results_spark/analysis/*.csv
+results_spark3/**
+!results_spark3/analysis/
+!results_spark3/analysis/*.csv
+figures/cache/
 *.pt
 
 # python / editors
