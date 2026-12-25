@@ -135,16 +135,16 @@ def f27():
     for a, t, n in ((ax[0], "hide_time", "Hide a moment"), (ax[1], "hide_band", "Hide a frequency band")):
         q = d[d.test == t].reset_index(drop=True)
         for i, r in q.iterrows():
-            for k, c, o in (("wave", AMBER, .19), ("spec", BLUE, -.19)):
+            for k, c, o in (("wave", AMBER, .19), ("spec", GREEN, -.19)):
                 v = base[k] - r[k]; a.barh(3 - i + o, v, .33, color=c); a.text(v + .005, 3 - i + o, f"{v:.2f}", va="center", fontsize=14)
         a.set_yticks([3, 2, 1, 0], [T[p] for p in q.part], fontsize=17, color=INK); a.set_xlim(0, .36); a.set_xticks([]); a.spines["bottom"].set_visible(False); a.set_title(n, loc="left", fontsize=18, fontweight="bold", color=INK)
-    f.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for c in (AMBER, BLUE)], labels=["Waveform CNN", "Spectrogram CNN"], loc="upper left", bbox_to_anchor=(.155, .855), ncol=2, fontsize=15)
+    f.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for c in (AMBER, GREEN)], labels=["Waveform CNN", "Spectrogram CNN"], loc="upper left", bbox_to_anchor=(.155, .855), ncol=2, fontsize=15)
     save(f, "27_what_networks_need")
 
 
 def f28():
     f, ax = fig("We stop when the score on new data stops improving", "The error on training data keeps falling, which alone would mean memorizing. We keep the version at the dot.", "3 training runs of each network from scratch. Validation: 2022 recordings.", 1, 2, top=.77, gridspec_kw={"wspace": .22}, right=.97)
-    for k, n, c, r in (("scratch", "Waveform CNN", AMBER, R1), ("spec_scratch", "Spectrogram CNN", BLUE, R3)):
+    for k, n, c, r in (("scratch", "Waveform CNN", AMBER, R1), ("spec_scratch", "Spectrogram CNN", GREEN, R3)):
         for i, s in enumerate(("", "_s1", "_s2")):
             h = pd.read_csv(os.path.join(r, k + s, "history.csv")); b = h.val_auc.idxmax(); lw = 3 if not i else 1.3; al = 1 if not i else .45
             ax[0].plot(h.epoch, h.train_loss, color=c, lw=lw, alpha=al, label=n if not i else None); ax[1].plot(h.epoch, h.val_auc, color=c, lw=lw, alpha=al)
@@ -172,8 +172,8 @@ def f29():
     arrow(275, 465, 316, 465); arrow(275, 188, 316, 188); arrow(160, 400, 160, 302)
     H = [2000, 1000, 500, 250, 125, 62, 31]; W = [32, 32, 64, 96, 128, 192, 256]
     net(465, AMBER, [(26 + 150 * (h / 2000) ** .5, 6 + w / 9, f"{w}\n×{h}") for h, w in zip(H, W)], "average and maximum\nover time, 512 numbers", "1.7 million parameters")
-    net(188, BLUE, [(26 + 110 * (h / 49) ** .7, 8 + w / 7, t) for h, w, t in ((49, 32, "32\n×49×126"), (24, 32, "32\n×24×63"), (12, 64, "64\n×12×31"), (6, 128, "128\n×6×15"), (3, 224, "224\n×3×7"))], "average and maximum over\ntime, keeps the frequency,\n1,344 numbers", "1 million parameters", 46)
-    ax.add_patch(plt.Rectangle((1040, 266), 190, 120, color=YEL)); ax.text(1135, 340, "Average", ha="center", fontsize=21, fontweight="bold", va="center"); ax.text(1135, 302, "probability\nof a blast", ha="center", fontsize=14, va="center", linespacing=1.2); arrow(930, 440, 1034, 362); arrow(930, 212, 1034, 290)
+    net(188, GREEN, [(26 + 110 * (h / 49) ** .7, 8 + w / 7, t) for h, w, t in ((49, 32, "32\n×49×126"), (24, 32, "32\n×24×63"), (12, 64, "64\n×12×31"), (6, 128, "128\n×6×15"), (3, 224, "224\n×3×7"))], "average and maximum over\ntime, keeps the frequency,\n1,344 numbers", "1 million parameters", 46)
+    ax.add_patch(plt.Rectangle((1040, 266), 190, 120, color=BLUE)); ax.text(1135, 340, "Average", ha="center", fontsize=21, fontweight="bold", va="center", color="white"); ax.text(1135, 302, "probability\nof a blast", ha="center", fontsize=14, va="center", linespacing=1.2, color="white"); arrow(930, 440, 1034, 362); arrow(930, 212, 1034, 290)
     f.text(.045, .022, "Both networks are trained separately. An event gets the average over its stations.", fontsize=11, color=G1); save(f, "29_network_architecture")
 
 

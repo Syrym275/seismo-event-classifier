@@ -1,5 +1,6 @@
 """style.py - shared look and data for all figures (1920 x 1080 PNG, white background).
-Color rule: red = explosion, black = earthquake, blue = the point of the chart, gray = comparison."""
+Color rule: red = explosion, black = earthquake, blue = the point of the chart, gray = comparison.
+Networks: orange = waveform CNN, green = spectrogram CNN, blue = both combined."""
 import os
 import sys
 
@@ -17,7 +18,7 @@ import sd_common as C
 
 R1, R3 = os.path.join(C.HERE, "results_spark"), os.path.join(C.HERE, "results_spark3")
 CACHE = os.path.join(H, "cache")
-RED, INK, BLUE, AMBER, YEL = "#d3221b", "#15171c", "#2467d6", "#e08a00", "#ffd94a"
+RED, INK, BLUE, AMBER, GREEN, YEL = "#d3221b", "#15171c", "#2467d6", "#e08a00", "#0f8a6b", "#ffd94a"
 G1, G2, G3, SOFT = "#5b606b", "#9a9ea8", "#d9dade", "#f1f1ee"
 THR = 0.47                       # combined model, seed 0, chosen on 2022
 CAT = "2023 test year, catalog labels"

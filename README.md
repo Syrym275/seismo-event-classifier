@@ -63,6 +63,22 @@ region included. Waveform CNN from scratch, event-level ROC-AUC without the 2 pr
 | Northern Xinjiang | 0.958 | 0.451 |
 
 **The model needs local training data.** In a new region it loses much of its skill, with or without PNW pretraining.
+Gradient boosting fails there too (0.65 on average).
+
+### Adapting to a new region
+The waveform CNN that never saw a region, fine-tuned on labeled events of that region (mean of 3 runs, without the 2 problem
+months). Code: `adapt_region.py`.
+
+| Region | Never seen | 100 events | 300 events | 1,000 events | All events |
+|---|---|---|---|---|---|
+| Kyrgyzstan | 0.774 | 0.864 | 0.888 | 0.934 | 0.966 |
+| Northern Xinjiang | 0.451 | 0.890 | 0.943 | 0.952 | 0.966 |
+| Kazakhstan | 0.551 | 0.868 | 0.873 | 0.895 | 0.903 |
+| Tajikistan | 0.647 | 0.612 | 0.711 | 0.774 | 0.876 |
+| Average | 0.606 | 0.808 | 0.854 | 0.889 | 0.928 |
+| Average, new model on the same events | | 0.777 | 0.817 | 0.884 | 0.943 |
+
+Starting from our model helps a little when there are few local events. With all events a new model is as good or better.
 
 ### When does PNW pretraining help?
 Event-level ROC-AUC when only part of the Asia training events is used (catalog labels):
@@ -99,6 +115,10 @@ All tables are in `results_spark/analysis/` and `results_spark3/analysis/`, all 
 | `analyze_results.py`, `analyze_batch3.py` | summary tables from a results folder |
 | `ensemble_threshold.py` | threshold and metrics of the combined model |
 | `label_audit.py` | finds months with missing blast labels |
+| `pipeline.py` | one script from an event to a decision, and monthly monitoring |
+| `adapt_region.py`, `region_classic.py` | adaptation to new regions, gradient boosting on new regions |
+| `compress_test.py` | size and quality with fewer bits per weight |
+| `more_models.py`, `run_batch4.sh` | further network types and ablations (experimental, not fully evaluated) |
 | `figures/` | all figures, the scripts that draw them and a guide |
 | `download_asia.py` | builds one year of the Central Asia dataset: ISC events, station choice, FDSN download, 90 s cut at 50 Hz |
 | `check_asia_dataset.py` | quality checks for one year of the Asia dataset |
@@ -120,6 +140,13 @@ python train_cnn.py spec_scratch --seeds 0,1,2                 # spectrogram CNN
 python train_cnn.py scratch --holdout kz,kg,xj,tj --seeds 0,1,2   # unseen regions; add --control for the control
 python analyze_results.py results
 ```
+The prediction pipeline needs the two trained networks (`results_spark/scratch`, `results_spark3/spec_scratch`), which are
+shared separately:
+```
+python pipeline.py latest --count 1      # newest event in our regions
+python pipeline.py predict --time 2023-06-22T07:24:52 --lat 49.956 --lon 78.682
+python pipeline.py monitor               # compare predictions with catalog labels, month by month
+```
 Results are written to `results/<experiment>/`. Finished experiments are skipped; use `--force` to repeat them.
 
 ## Contributing
@@ -139,6 +166,7 @@ history.
 | 7 Dec | Analysis of labels, metadata and features |
 | 19 Dec | Unseen regions, fine-tuning modes, spectrogram CNN |
 | 23 Dec | Combined model evaluated, label problem found, figures |
+| 25 Dec | Prediction pipeline with monitoring, adaptation to new regions, compression test |
 
 **Next:** comparison with the published QuakeXNet model, API service.
 
