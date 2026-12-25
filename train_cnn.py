@@ -22,6 +22,10 @@ Other ways to fine-tune (add the name after the set): ft_C_lowlr, ft_C_freeze, f
 
 Second model type (2D CNN on spectrograms, spec_model.py): spec_scratch, spec_pre_C, spec_ft_C
 
+Other network types (more_models.py): gru_scratch (CNN + RNN), trf_scratch (CNN + transformer), hyb_scratch (CNN + 36 features)
+Ablation: --ablate noaug (no time shift and flip), nofilter (no 1-20 Hz filter), zonly (vertical direction only),
+  noweight (no class weights). Result folders get _abl-<name>.
+
 Unseen regions (REGIONS below):
   python train_cnn.py scratch --holdout kz,kg,xj,tj             # train and validate WITHOUT the region, test on it
   python train_cnn.py scratch --holdout kz,kg,xj,tj --control   # same training size, but the region is included
@@ -104,7 +108,17 @@ class SeisCNN(nn.Module):
         return self.head(self.features(x)).squeeze(1)
 
 
+from more_models import build as _build                                   # noqa: E402
+
+ARCHS = {"spec_": SpecCNN, **_build(SeisCNN)}
+ABLATIONS = ("noaug", "nofilter", "zonly", "noweight")
+
+
 # --------------------------------------------------------------------------- training
+def run_model(model, x, idx):
+    return model(x, idx) if getattr(model, "uses_index", False) else model(x)
+
+
 def amp(dev):
     if dev.type == "cuda":
         return torch.autocast("cuda", dtype=torch.bfloat16)
@@ -125,7 +139,7 @@ def predict(model, Xd, idx_np, dev, bs=1024):
         idx = torch.as_tensor(idx_np[i:i + bs], device=dev)
         starts = torch.full((len(idx),), EVAL_START, device=dev, dtype=torch.long)
         with amp(dev):
-            logit = model(crop(Xd, idx, starts))
+            logit = run_model(model, crop(Xd, idx, starts), idx)
         out.append(torch.sigmoid(logit.float()).cpu().numpy())
     return np.concatenate(out) if out else np.zeros(0)
 
@@ -152,6 +166,9 @@ def fit(model, Xd, y, tr_idx, va_idx, dev, out, a, lr, epochs, patience, seed, s
     yd = torch.as_tensor(y, dtype=torch.float32, device=dev)
     pos = y[tr_idx].mean()
     pos_weight = torch.tensor((1 - pos) / pos, device=dev)        # balanced loss
+    ablate = getattr(a, "ablate", "")
+    if ablate == "noweight":
+        pos_weight = torch.ones_like(pos_weight)
     groups, max_lr, frozen = setup if setup else (model.parameters(), lr, [])
     opt = torch.optim.AdamW(groups, lr=lr, weight_decay=1e-2)
     steps = math.ceil(len(tr_idx) / a.batch)
@@ -169,10 +186,13 @@ def fit(model, Xd, y, tr_idx, va_idx, dev, out, a, lr, epochs, patience, seed, s
             if len(idx) < 2:
                 continue
             starts = torch.randint(0, MAX_SHIFT + 1, (len(idx),), device=dev)
+            if ablate == "noaug":
+                starts = torch.full_like(starts, EVAL_START)
             xb = crop(Xd, idx, starts)
-            xb = xb * torch.where(torch.rand(len(idx), 1, 1, device=dev) < 0.5, -1.0, 1.0)   # polarity flip
+            flip = torch.where(torch.rand(len(idx), 1, 1, device=dev) < 0.5, -1.0, 1.0)      # polarity flip
+            xb = xb if ablate == "noaug" else xb * flip
             with amp(dev):
-                logit = model(xb)
+                logit = run_model(model, xb, idx)
             loss = F.binary_cross_entropy_with_logits(logit.float(), yd[idx], pos_weight=pos_weight)
             opt.zero_grad(set_to_none=True)
             loss.backward()
@@ -212,6 +232,7 @@ def eval_asia(model, Xd, meta, dev, exp, out, rows, dist_rows):
     rows += C.evaluate(meta.iloc[te], pt, thr, exp, "asia_test")
     dist_rows += C.by_distance(meta.iloc[te], pt, thr, exp, "asia_test")
     C.save_predictions(meta.iloc[te], pt, os.path.join(out, "predictions_test.csv"))
+    C.save_predictions(meta.iloc[va], pv, os.path.join(out, "predictions_val.csv"))
 
 
 def eval_region(model, Xd, meta, in_region, va_idx, dev, exp, out, rows, dist_rows):
@@ -219,6 +240,7 @@ def eval_region(model, Xd, meta, in_region, va_idx, dev, exp, out, rows, dist_ro
     pv = predict(model, Xd, va_idx, dev)
     thr = C.best_threshold(meta.label.values[va_idx], pv)
     rows += C.evaluate(meta.iloc[va_idx], pv, thr, exp, "other_val")
+    C.save_predictions(meta.iloc[va_idx], pv, os.path.join(out, "predictions_val.csv"))
     is_test = (meta.split == "test").values
     for sel, data_name in ((is_test & in_region, "region_test"), (is_test & ~in_region, "other_test")):
         te = np.where(sel)[0]
@@ -275,6 +297,7 @@ def main():
                     help="comma list of fractions of Asia train events to use (learning curves), e.g. 0.05,0.1")
     ap.add_argument("--holdout", default="", help="comma list of regions to hold out: " + ",".join(REGIONS))
     ap.add_argument("--control", action="store_true", help="with --holdout: same-size control that includes the region")
+    ap.add_argument("--ablate", default="", choices=("",) + ABLATIONS, help="leave out one training choice")
     ap.add_argument("--force", action="store_true", help="re-run experiments that are already DONE")
     a = ap.parse_args()
 
@@ -301,14 +324,24 @@ def main():
 
     # Asia: loaded once, kept on the GPU
     meta_a, Xa = C.load_asia(limit_per_year=300 if a.quick else 0)
+    state = {"meta_p": None, "Xp_d": None, "table": None}
+    if any(e.startswith("hyb_") for e in exps):
+        from baseline_classic import features
+        C.log("computing the 36 physics features ...")
+        state["table"] = torch.tensor(features(meta_a, Xa).values, dtype=torch.float32, device=dev)
     C.log("preprocessing Asia ...")
-    C.preprocess(Xa)
+    if a.ablate == "nofilter":
+        Xa -= Xa.mean(-1, keepdims=True)
+        Xa /= np.maximum(np.abs(Xa).max((1, 2), keepdims=True), 1e-9)
+    else:
+        C.preprocess(Xa)
+    if a.ablate == "zonly":
+        Xa[:, 1:] = 0
     Xa_d = torch.from_numpy(Xa).to(dev)
     del Xa
     y_a = meta_a.label.values.astype(int)
     va_a = np.where(meta_a.split == "val")[0]
 
-    state = {"meta_p": None, "Xp_d": None}
     for seed in seeds:
         for frac in fracs:
             keep = C.undersample_eq(meta_a, a.eq_keep, seed)
@@ -330,8 +363,8 @@ def main():
     C.summarize()
 
 
-def run_name(exp, seed, frac, eq_keep, region=None, control=False):
-    n = exp
+def run_name(exp, seed, frac, eq_keep, region=None, control=False, ablate=""):
+    n = exp + (f"_abl-{ablate}" if ablate else "")
     if "pre_" not in exp:                             # pretraining does not use Asia labels
         if region:
             n += f"_{'ctl' if control else 'no'}-{region}"
@@ -346,7 +379,7 @@ def run_name(exp, seed, frac, eq_keep, region=None, control=False):
 
 def run_one(exp, seed, frac, a, dev, meta_a, Xa_d, y_a, tr_a, va_a, state, ep_s, ep_ft, pat,
             region=None, in_region=None):
-    name = run_name(exp, seed, frac, a.eq_keep, region, a.control)
+    name = run_name(exp, seed, frac, a.eq_keep, region, a.control, a.ablate)
     out = os.path.join(C.RESULTS, name)
     if os.path.exists(os.path.join(out, "DONE")) and not a.force:
         C.log(f"{name}: already done, skipping")
@@ -355,8 +388,10 @@ def run_one(exp, seed, frac, a, dev, meta_a, Xa_d, y_a, tr_a, va_a, state, ep_s,
     torch.manual_seed(seed)
     rows, dist_rows = [], []
     full_exp, arch, prefix = exp, SeisCNN, ""
-    if exp.startswith("spec_"):
-        exp, arch, prefix = exp[5:], SpecCNN, "spec_"
+    for k, cls in ARCHS.items():
+        if exp.startswith(k):
+            exp, arch, prefix = exp[len(k):], cls, k
+            break
 
     def test(model, label):
         if region:
@@ -371,6 +406,8 @@ def run_one(exp, seed, frac, a, dev, meta_a, Xa_d, y_a, tr_a, va_a, state, ep_s,
     if exp in ("scratch", "scratch_lowlr"):
         os.makedirs(out, exist_ok=True)
         model = arch().to(dev)
+        if state["table"] is not None and hasattr(model, "set_table"):
+            model.set_table(state["table"], tr_a)
         C.log(f"  parameters: {sum(p.numel() for p in model.parameters()):,}")
         model = fit(model, Xa_d, y_a, tr_a, va_a, dev, out, a,
                     a.ft_lr if exp.endswith("lowlr") else a.lr, ep_s, pat, seed)
