@@ -1,8 +1,8 @@
 # Figures
 
-34 images, 1920 x 1080, white background. Overview: `contact_sheet.png`.
+38 images, 1920 x 1080, white background. Overview: `contact_sheet.png`.
 
-**Colors:** red = explosion, black = earthquake, blue = the point of the chart, gray = comparison. In 10, 15, 22, 27, 28 and 29: orange = waveform CNN.
+**Colors:** red = explosion, black = earthquake, blue = the point of the chart, gray = comparison. Networks: orange = waveform CNN, green = spectrogram CNN, blue = both combined.
 
 **Two versions of the test labels.** The catalog misses many blast labels in January and December 2023 (figure 07).
 - *Catalog labels*: the 2023 test year as it is. This is the official score (combined model: 0.942 ROC-AUC).
@@ -46,6 +46,10 @@ Each image says at the bottom which version it uses. We noticed the problem thro
 | 30_all_experiments | all 183 scored runs | Results | - |
 | 31_right_and_wrong | four real recordings | Results | - |
 | 32-34 | system architecture, data flow, production (exported from the slides) | System design (mandatory) | **R** |
+| 35_ablation | what each part of the model adds | Results | **S R** |
+| 36_size_and_quality | the model with fewer bits per weight | Backup | R |
+| 37_split | training, validation and test years | Methodology | **S R** |
+| 38_simple_idea | the model for people outside ML | Methodology | **S** |
 
 ## Rebuild
 Run from the project folder. The scripts need the datasets and the full result folders, which are not on GitHub.
@@ -56,6 +60,7 @@ python figures/compute.py embed  # also: occlude, shap
 python figures/data_figs.py
 python figures/result_figs.py
 python figures/model_figs.py
+python figures/extra_figs.py     # 36 needs: python compress_test.py
 python figures/sheet.py
 ```
 
