@@ -1,0 +1,2 @@
+event_id,time,lat,lon,depth_km,mag,mag_type,event_type,type_certainty,preferred_agency,n_agencies,agencies,isc_reviewed
+ev_20230307T233300_41p361_73p992,2023-03-07T23:33:00.120000,41.361,73.9922,11.9272,,,earthquake,,,,,

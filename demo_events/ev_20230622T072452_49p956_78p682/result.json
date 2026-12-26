@@ -1,0 +1,36 @@
+{
+  "event_id": "ev_20230622T072452_49p956_78p682",
+  "time": "2023-06-22T07:24:52.740000",
+  "lat": 49.9558,
+  "lon": 78.6824,
+  "region": "EASTERN KAZAKHSTAN",
+  "p_blast": 0.991,
+  "stations": [
+    {
+      "station": "KZ.BAL5",
+      "km": 10.55,
+      "waveform": 0.981,
+      "spectrogram": 0.987,
+      "p": 0.984
+    },
+    {
+      "station": "KZ.KUR21",
+      "km": 74.93,
+      "waveform": 0.997,
+      "spectrogram": 1.0,
+      "p": 0.998
+    },
+    {
+      "station": "KZ.SAU1",
+      "km": 78.84,
+      "waveform": 0.999,
+      "spectrogram": 0.981,
+      "p": 0.99
+    }
+  ],
+  "answer": "blast",
+  "action": "labeled automatically",
+  "reason": "",
+  "seconds": 18.9,
+  "created": "2026-12-26 11:36:42"
+}

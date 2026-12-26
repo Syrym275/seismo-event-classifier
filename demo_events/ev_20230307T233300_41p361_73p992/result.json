@@ -1,0 +1,36 @@
+{
+  "event_id": "ev_20230307T233300_41p361_73p992",
+  "time": "2023-03-07T23:33:00.120000",
+  "lat": 41.361,
+  "lon": 73.9922,
+  "region": "KYRGYZSTAN",
+  "p_blast": 0.02,
+  "stations": [
+    {
+      "station": "KR.SALK",
+      "km": 54.91,
+      "waveform": 0.008,
+      "spectrogram": 0.005,
+      "p": 0.006
+    },
+    {
+      "station": "KR.ARSB",
+      "km": 85.18,
+      "waveform": 0.006,
+      "spectrogram": 0.016,
+      "p": 0.011
+    },
+    {
+      "station": "KR.JNKS",
+      "km": 140.89,
+      "waveform": 0.013,
+      "spectrogram": 0.07,
+      "p": 0.041
+    }
+  ],
+  "answer": "earthquake",
+  "action": "labeled automatically",
+  "reason": "",
+  "seconds": 9.8,
+  "created": "2026-12-26 11:36:52"
+}

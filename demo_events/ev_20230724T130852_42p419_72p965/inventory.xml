@@ -1,0 +1,2015 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<FDSNStationXML xmlns="http://www.fdsn.org/xml/station/1" schemaVersion="1.2">
+  <Source>EarthScope,ObsPy FDSN Routing 1.5.1</Source>
+  <Sender>EarthScope</Sender>
+  <Module>ObsPy 1.5.1</Module>
+  <ModuleURI>https://www.obspy.org</ModuleURI>
+  <Created>2026-12-26T06:36:53.510622Z</Created>
+  <Network code="II" startDate="1986-01-01T00:00:00.000000Z">
+    <Description>Global Seismograph Network - II (GSN/II)</Description>
+    <Identifier type="DOI">10.7914/SN/II</Identifier>
+    <TotalNumberStations>59</TotalNumberStations>
+    <SelectedNumberStations>1</SelectedNumberStations>
+    <Station code="AAK" startDate="1990-10-12T00:00:00.000000Z">
+      <Latitude unit="DEGREES">42.6375</Latitude>
+      <Longitude unit="DEGREES">74.4942</Longitude>
+      <Elevation>1633.1</Elevation>
+      <Site>
+        <Name>Ala Archa, Kyrgyzstan</Name>
+      </Site>
+      <CreationDate>1990-10-12T00:00:00.000000Z</CreationDate>
+      <TotalNumberChannels>353</TotalNumberChannels>
+      <SelectedNumberChannels>36</SelectedNumberChannels>
+      <Channel code="BH1" startDate="2020-05-25T12:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">4.8</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">20.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">2.5e-06</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-1 Seismometer with Metrozet E300</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>4379990000.0</Value>
+            <Frequency>0.05</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="BH2" startDate="2020-05-25T12:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">95.5</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">20.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">2.5e-06</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-1 Seismometer with Metrozet E300</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>4485250000.0</Value>
+            <Frequency>0.05</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="BHZ" startDate="2018-06-07T00:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">20.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">2.5e-06</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-1 Seismometer with Metrozet E300</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>5667010000.0</Value>
+            <Frequency>0.05</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="EN1" startDate="2015-10-13T07:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">73.6</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>TRIGGERED</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">5e-07</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Kinemetrics Episensor ES-T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>426900.0</Value>
+            <Frequency>0.1</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+              <Description>Acceleration in Meters Per Second Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="EN2" startDate="2015-10-13T07:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">163.6</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>TRIGGERED</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">5e-07</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Kinemetrics Episensor ES-T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>426883.0</Value>
+            <Frequency>0.1</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+              <Description>Acceleration in Meters Per Second Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="ENZ" startDate="2015-10-13T07:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>TRIGGERED</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">5e-07</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Kinemetrics Episensor ES-T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>426922.0</Value>
+            <Frequency>0.1</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+              <Description>Acceleration in Meters Per Second Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="LCE" startDate="2015-10-13T07:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>HEALTH</Type>
+        <SampleRate unit="SAMPLES/S">1.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">5e-05</ClockDrift>
+        <CalibrationUnits>
+          <Name>counts</Name>
+          <Description>Digital Counts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Quanterra Q330-HR digitizer</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>1.0</Value>
+            <Frequency>0.0</Frequency>
+            <InputUnits>
+              <Name>us</Name>
+              <Description>Microseconds</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="LCQ" startDate="2015-10-13T07:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>HEALTH</Type>
+        <SampleRate unit="SAMPLES/S">1.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">5e-05</ClockDrift>
+        <CalibrationUnits>
+          <Name>counts</Name>
+          <Description>Digital Counts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Quanterra Q330-HR digitizer</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>1.0</Value>
+            <Frequency>0.0</Frequency>
+            <InputUnits>
+              <Name>percent</Name>
+              <Description>Percent</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="LDI" startDate="2015-10-13T07:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">1.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">5e-05</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Setra Barometric Pressure Transducer model 270</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>69.9108</Value>
+            <Frequency>0.002</Frequency>
+            <InputUnits>
+              <Name>Pa</Name>
+              <Description>Pressure in Pascals</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="LH1" startDate="2020-05-25T12:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">4.8</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">1.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">5e-05</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-1 Seismometer with Metrozet E300</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>4332050000.0</Value>
+            <Frequency>0.05</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="LH2" startDate="2020-05-25T12:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">95.5</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">1.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">5e-05</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-1 Seismometer with Metrozet E300</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>4436160000.0</Value>
+            <Frequency>0.05</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="LHZ" startDate="2018-06-07T00:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">1.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">5e-05</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-1 Seismometer with Metrozet E300</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>5604980000.0</Value>
+            <Frequency>0.05</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="LN1" startDate="2015-10-13T07:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">73.6</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">1.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">5e-05</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Kinemetrics Episensor ES-T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>428015.0</Value>
+            <Frequency>0.1</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+              <Description>Acceleration in Meters Per Second Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="LN2" startDate="2015-10-13T07:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">163.6</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">1.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">5e-05</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Kinemetrics Episensor ES-T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>426624.0</Value>
+            <Frequency>0.1</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+              <Description>Acceleration in Meters Per Second Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="LNZ" startDate="2015-10-13T07:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">1.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">5e-05</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Kinemetrics Episensor ES-T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>426662.0</Value>
+            <Frequency>0.1</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+              <Description>Acceleration in Meters Per Second Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="VH1" startDate="2020-05-25T12:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">4.8</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">0.1</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0005</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-1 Seismometer with Metrozet E300</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>16130700000.0</Value>
+            <Frequency>0.01</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="VH2" startDate="2020-05-25T12:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">95.5</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">0.1</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0005</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-1 Seismometer with Metrozet E300</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>15564900000.0</Value>
+            <Frequency>0.01</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="VHZ" startDate="2018-06-07T00:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">0.1</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0005</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-1 Seismometer with Metrozet E300</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>22287500000.0</Value>
+            <Frequency>0.01</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="VM1" startDate="2015-10-13T07:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">4.8</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>HEALTH</Type>
+        <SampleRate unit="SAMPLES/S">0.1</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0005</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-1 Seismometer with Metrozet E300</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>9.99985</Value>
+            <Frequency>0.0001</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+              <Description>Acceleration in Meters Per Second Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="VM2" startDate="2015-10-13T07:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">95.5</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>HEALTH</Type>
+        <SampleRate unit="SAMPLES/S">0.1</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0005</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-1 Seismometer with Metrozet E300</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>9.99985</Value>
+            <Frequency>0.0001</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+              <Description>Acceleration in Meters Per Second Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="VMZ" startDate="2015-10-13T07:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>HEALTH</Type>
+        <SampleRate unit="SAMPLES/S">0.1</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0005</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-1 Seismometer with Metrozet E300</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>9.99985</Value>
+            <Frequency>0.0001</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+              <Description>Acceleration in Meters Per Second Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="BH1" startDate="2020-10-08T06:00:00.000000Z" locationCode="10">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">355.3</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">40.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">1.25e-06</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-2.5 Seismometer</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>2499340000.0</Value>
+            <Frequency>0.05</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="BH2" startDate="2020-10-08T06:00:00.000000Z" locationCode="10">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">83.7</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">40.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">1.25e-06</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-2.5 Seismometer</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>2546310000.0</Value>
+            <Frequency>0.05</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="BHZ" startDate="2020-10-08T06:00:00.000000Z" locationCode="10">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">40.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">1.25e-06</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-2.5 Seismometer</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>2486500000.0</Value>
+            <Frequency>0.05</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="LCE" startDate="2010-08-08T07:00:00.000000Z" locationCode="10">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>HEALTH</Type>
+        <SampleRate unit="SAMPLES/S">1.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">5e-05</ClockDrift>
+        <CalibrationUnits>
+          <Name>counts</Name>
+          <Description>Digital Counts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Quanterra Q330-HR digitizer</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>1.0</Value>
+            <Frequency>0.0</Frequency>
+            <InputUnits>
+              <Name>us</Name>
+              <Description>Microseconds</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="LCQ" startDate="2010-08-08T07:00:00.000000Z" locationCode="10">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>HEALTH</Type>
+        <SampleRate unit="SAMPLES/S">1.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">5e-05</ClockDrift>
+        <CalibrationUnits>
+          <Name>counts</Name>
+          <Description>Digital Counts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Quanterra Q330-HR digitizer</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>1.0</Value>
+            <Frequency>0.0</Frequency>
+            <InputUnits>
+              <Name>percent</Name>
+              <Description>Percent</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="LDI" startDate="2014-09-12T05:00:00.000000Z" locationCode="10">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">1.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">5e-05</ClockDrift>
+        <CalibrationUnits>
+          <Name>counts</Name>
+          <Description>Digital Counts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Paroscientific microbarograph</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>10.0</Value>
+            <Frequency>0.002</Frequency>
+            <InputUnits>
+              <Name>Pa</Name>
+              <Description>Pressure in Pascals</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="LH1" startDate="2020-10-08T06:00:00.000000Z" locationCode="10">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">355.3</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">1.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">5e-05</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-2.5 Seismometer</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>2472090000.0</Value>
+            <Frequency>0.05</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="LH2" startDate="2020-10-08T06:00:00.000000Z" locationCode="10">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">83.7</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">1.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">5e-05</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-2.5 Seismometer</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>2518560000.0</Value>
+            <Frequency>0.05</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="LHZ" startDate="2020-10-08T06:00:00.000000Z" locationCode="10">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">1.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">5e-05</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-2.5 Seismometer</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>2459400000.0</Value>
+            <Frequency>0.05</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="VH1" startDate="2020-10-08T06:00:00.000000Z" locationCode="10">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">355.3</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">0.1</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0005</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-2.5 Seismometer</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>8163160000.0</Value>
+            <Frequency>0.01</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="VH2" startDate="2020-10-08T06:00:00.000000Z" locationCode="10">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">83.7</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">0.1</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0005</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-2.5 Seismometer</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>8316590000.0</Value>
+            <Frequency>0.01</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="VHZ" startDate="2020-10-08T06:00:00.000000Z" locationCode="10">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">0.1</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0005</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-2.5 Seismometer</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>8121230000.0</Value>
+            <Frequency>0.01</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="VMU" startDate="2020-10-08T06:00:00.000000Z" locationCode="10">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-35.3</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>HEALTH</Type>
+        <SampleRate unit="SAMPLES/S">0.1</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0005</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-2.5 Seismometer</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>9.99985</Value>
+            <Frequency>0.0001</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+              <Description>Acceleration in Meters Per Second Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="VMV" startDate="2020-10-08T06:00:00.000000Z" locationCode="10">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">120.0</Azimuth>
+        <Dip unit="DEGREES">-35.3</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>HEALTH</Type>
+        <SampleRate unit="SAMPLES/S">0.1</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0005</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-2.5 Seismometer</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>9.99985</Value>
+            <Frequency>0.0001</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+              <Description>Acceleration in Meters Per Second Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="VMW" startDate="2020-10-08T06:00:00.000000Z" locationCode="10">
+        <Latitude unit="DEGREES">42.6375</Latitude>
+        <Longitude unit="DEGREES">74.4942</Longitude>
+        <Elevation>1633.1</Elevation>
+        <Depth>30.0</Depth>
+        <Azimuth unit="DEGREES">240.0</Azimuth>
+        <Dip unit="DEGREES">-35.3</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>HEALTH</Type>
+        <SampleRate unit="SAMPLES/S">0.1</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0005</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Streckeisen STS-2.5 Seismometer</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>9.99985</Value>
+            <Frequency>0.0001</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+              <Description>Acceleration in Meters Per Second Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+    </Station>
+  </Network>
+  <Network code="KR" startDate="2007-01-01T00:00:00.000000Z">
+    <Description>Kyrgyz Digital Network (KRNET)</Description>
+    <Identifier type="DOI">10.7914/SN/KR</Identifier>
+    <TotalNumberStations>29</TotalNumberStations>
+    <SelectedNumberStations>5</SelectedNumberStations>
+    <Station code="ARK" startDate="2008-03-25T00:00:00.000000Z">
+      <Latitude unit="DEGREES">41.778935</Latitude>
+      <Longitude unit="DEGREES">71.964526</Longitude>
+      <Elevation>1157.0</Elevation>
+      <Site>
+        <Name>Arkit, Kyrgyzstan</Name>
+      </Site>
+      <TotalNumberChannels>15</TotalNumberChannels>
+      <SelectedNumberChannels>6</SelectedNumberChannels>
+      <Channel code="HHE" startDate="2022-09-28T10:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">41.778935</Latitude>
+        <Longitude unit="DEGREES">71.964526</Longitude>
+        <Elevation>1157.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">90.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <Sensor>
+          <Description>Nanometrics T120SPH</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>479199625.7018091</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HHN" startDate="2022-09-28T10:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">41.778935</Latitude>
+        <Longitude unit="DEGREES">71.964526</Longitude>
+        <Elevation>1157.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <Sensor>
+          <Description>Nanometrics T120SPH</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>479199625.7018091</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HHZ" startDate="2022-09-28T10:00:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">41.778935</Latitude>
+        <Longitude unit="DEGREES">71.964526</Longitude>
+        <Elevation>1157.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <Sensor>
+          <Description>Nanometrics T120SPH</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>479199625.7018091</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HNE" startDate="2022-09-28T10:00:00.000000Z" endDate="2024-07-01T05:00:59.999000Z" locationCode="20">
+        <Latitude unit="DEGREES">41.778935</Latitude>
+        <Longitude unit="DEGREES">71.964526</Longitude>
+        <Elevation>1157.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">90.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <SampleRate unit="SAMPLES/S">200.0</SampleRate>
+        <Sensor>
+          <Description>Nanometrics Titan TACCL-N1</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>202983.1775700935</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HNN" startDate="2022-09-28T10:00:00.000000Z" endDate="2024-07-01T05:00:59.999000Z" locationCode="20">
+        <Latitude unit="DEGREES">41.778935</Latitude>
+        <Longitude unit="DEGREES">71.964526</Longitude>
+        <Elevation>1157.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <SampleRate unit="SAMPLES/S">200.0</SampleRate>
+        <Sensor>
+          <Description>Nanometrics Titan TACCL-N1</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>202983.1775700935</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HNZ" startDate="2022-09-28T10:00:00.000000Z" endDate="2024-07-01T05:00:59.999000Z" locationCode="20">
+        <Latitude unit="DEGREES">41.778935</Latitude>
+        <Longitude unit="DEGREES">71.964526</Longitude>
+        <Elevation>1157.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <SampleRate unit="SAMPLES/S">200.0</SampleRate>
+        <Sensor>
+          <Description>Nanometrics Titan TACCL-N1</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>202983.1775700935</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+    </Station>
+    <Station code="ARSB" startDate="2009-11-28T00:00:00.000000Z">
+      <Latitude unit="DEGREES">41.32739</Latitude>
+      <Longitude unit="DEGREES">72.972797</Longitude>
+      <Elevation>1307.0</Elevation>
+      <Site>
+        <Name>Arslanbob, Kyrgyzstan</Name>
+      </Site>
+      <TotalNumberChannels>18</TotalNumberChannels>
+      <SelectedNumberChannels>6</SelectedNumberChannels>
+      <Channel code="HHE" startDate="2022-07-03T08:51:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">41.32739</Latitude>
+        <Longitude unit="DEGREES">72.972797</Longitude>
+        <Elevation>1307.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">90.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <Sensor>
+          <Description>Nanometrics T120SPH</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>479199625.7018091</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HHN" startDate="2022-07-03T08:51:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">41.32739</Latitude>
+        <Longitude unit="DEGREES">72.972797</Longitude>
+        <Elevation>1307.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <Sensor>
+          <Description>Nanometrics T120SPH</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>479199625.7018091</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HHZ" startDate="2022-07-03T08:51:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">41.32739</Latitude>
+        <Longitude unit="DEGREES">72.972797</Longitude>
+        <Elevation>1307.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <Sensor>
+          <Description>Nanometrics T120SPH</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>479199625.7018091</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HNE" startDate="2022-07-03T08:51:00.000000Z" endDate="2024-06-27T10:11:59.999000Z" locationCode="20">
+        <Latitude unit="DEGREES">41.32739</Latitude>
+        <Longitude unit="DEGREES">72.972797</Longitude>
+        <Elevation>1307.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">90.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <SampleRate unit="SAMPLES/S">200.0</SampleRate>
+        <Sensor>
+          <Description>Nanometrics Titan TACCL-N1</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>202983.1775700935</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HNN" startDate="2022-07-03T08:51:00.000000Z" endDate="2024-06-27T10:11:59.999000Z" locationCode="20">
+        <Latitude unit="DEGREES">41.32739</Latitude>
+        <Longitude unit="DEGREES">72.972797</Longitude>
+        <Elevation>1307.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <SampleRate unit="SAMPLES/S">200.0</SampleRate>
+        <Sensor>
+          <Description>Nanometrics Titan TACCL-N1</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>202983.1775700935</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HNZ" startDate="2022-07-03T08:51:00.000000Z" endDate="2024-06-27T10:11:59.999000Z" locationCode="20">
+        <Latitude unit="DEGREES">41.32739</Latitude>
+        <Longitude unit="DEGREES">72.972797</Longitude>
+        <Elevation>1307.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <SampleRate unit="SAMPLES/S">200.0</SampleRate>
+        <Sensor>
+          <Description>Nanometrics Titan TACCL-N1</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>202983.1775700935</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+    </Station>
+    <Station code="FRU2" startDate="2016-05-25T05:50:00.000000Z">
+      <Latitude unit="DEGREES">42.812302</Latitude>
+      <Longitude unit="DEGREES">74.628403</Longitude>
+      <Elevation>926.0</Elevation>
+      <Site>
+        <Name>Bishkek, Kyrgyzstan</Name>
+      </Site>
+      <CreationDate>2016-05-25T05:50:00.000000Z</CreationDate>
+      <TotalNumberChannels>9</TotalNumberChannels>
+      <SelectedNumberChannels>6</SelectedNumberChannels>
+      <Channel code="HHE" startDate="2016-05-25T05:50:00.000000Z" locationCode="">
+        <Comment>
+          <Value>X</Value>
+        </Comment>
+        <Latitude unit="DEGREES">42.812328</Latitude>
+        <Longitude unit="DEGREES">74.628403</Longitude>
+        <Elevation>926.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">90.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>EMF in Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG-5T, DC_100 s,  0.255 V/m/s**2, 4g clip level,</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>79664.1</Value>
+            <Frequency>0.05</Frequency>
+            <InputUnits>
+              <Name>M/S**2</Name>
+              <Description>Acceleration in Meters Per Second Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>COUNTS</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HHN" startDate="2016-05-25T05:50:00.000000Z" locationCode="">
+        <Comment>
+          <Value>X</Value>
+        </Comment>
+        <Latitude unit="DEGREES">42.812328</Latitude>
+        <Longitude unit="DEGREES">74.628403</Longitude>
+        <Elevation>926.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>EMF in Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG-5T, DC_100 s,  0.255 V/m/s**2, 4g clip level,</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>79664.1</Value>
+            <Frequency>0.05</Frequency>
+            <InputUnits>
+              <Name>M/S**2</Name>
+              <Description>Acceleration in Meters Per Second Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>COUNTS</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HHZ" startDate="2016-05-25T05:50:00.000000Z" locationCode="">
+        <Comment>
+          <Value>X</Value>
+        </Comment>
+        <Latitude unit="DEGREES">42.812328</Latitude>
+        <Longitude unit="DEGREES">74.628403</Longitude>
+        <Elevation>926.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>EMF in Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG-5T, DC_100 s,  0.255 V/m/s**2, 4g clip level,</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>79664.1</Value>
+            <Frequency>0.05</Frequency>
+            <InputUnits>
+              <Name>M/S**2</Name>
+              <Description>Acceleration in Meters Per Second Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>COUNTS</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HNE" startDate="2018-08-02T04:16:16.000000Z" locationCode="">
+        <Comment>
+          <Value>X</Value>
+        </Comment>
+        <Latitude unit="DEGREES">42.812302</Latitude>
+        <Longitude unit="DEGREES">74.628403</Longitude>
+        <Elevation>926.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">90.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>EMF in Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG-5T, DC_200 s,  1.02 V/m/s**2, 2g clip level, 2</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>318751000.0</Value>
+            <Frequency>0.05</Frequency>
+            <InputUnits>
+              <Name>M/S**2</Name>
+              <Description>Acceleration in Meters Per Second Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>COUNTS</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HNN" startDate="2018-08-02T04:16:16.000000Z" locationCode="">
+        <Comment>
+          <Value>X</Value>
+        </Comment>
+        <Latitude unit="DEGREES">42.812302</Latitude>
+        <Longitude unit="DEGREES">74.628403</Longitude>
+        <Elevation>926.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>EMF in Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG-5T, DC_200 s,  1.02 V/m/s**2, 2g clip level, 2</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>318751000.0</Value>
+            <Frequency>0.05</Frequency>
+            <InputUnits>
+              <Name>M/S**2</Name>
+              <Description>Acceleration in Meters Per Second Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>COUNTS</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HNZ" startDate="2018-08-02T04:16:16.000000Z" locationCode="">
+        <Comment>
+          <Value>X</Value>
+        </Comment>
+        <Latitude unit="DEGREES">42.812302</Latitude>
+        <Longitude unit="DEGREES">74.628403</Longitude>
+        <Elevation>926.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>EMF in Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG-5T, DC_200 s,  1.02 V/m/s**2, 2g clip level, 2</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>318751000.0</Value>
+            <Frequency>0.05</Frequency>
+            <InputUnits>
+              <Name>M/S**2</Name>
+              <Description>Acceleration in Meters Per Second Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>COUNTS</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+    </Station>
+    <Station code="MNAS" startDate="2010-03-25T00:00:00.000000Z">
+      <Latitude unit="DEGREES">42.489441</Latitude>
+      <Longitude unit="DEGREES">72.506668</Longitude>
+      <Elevation>1465.0</Elevation>
+      <Site>
+        <Name>Manas, Kyrgyzstan</Name>
+      </Site>
+      <CreationDate>2010-03-25T00:00:00.000000Z</CreationDate>
+      <TotalNumberChannels>9</TotalNumberChannels>
+      <SelectedNumberChannels>3</SelectedNumberChannels>
+      <Channel code="BHE" startDate="2017-02-10T05:05:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">42.489441</Latitude>
+        <Longitude unit="DEGREES">72.506668</Longitude>
+        <Elevation>1465.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">90.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">50.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0002</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>emf in volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Guralp CMG3ESP_60sec/Guralp DM24 Datalogger</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>569512000.0</Value>
+            <Frequency>0.3</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>velocity in meters per second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>digital counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="BHN" startDate="2017-02-10T05:05:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">42.489441</Latitude>
+        <Longitude unit="DEGREES">72.506668</Longitude>
+        <Elevation>1465.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">50.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0002</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>emf in volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Guralp CMG3ESP_60sec/Guralp DM24 Datalogger</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>573005000.0</Value>
+            <Frequency>0.3</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>velocity in meters per second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>digital counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="BHZ" startDate="2017-02-10T05:05:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">42.489441</Latitude>
+        <Longitude unit="DEGREES">72.506668</Longitude>
+        <Elevation>1465.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">50.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0002</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>emf in volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>Guralp CMG3ESP_60sec/Guralp DM24 Datalogger</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>576293000.0</Value>
+            <Frequency>0.3</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>velocity in meters per second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>digital counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+    </Station>
+    <Station code="TRKS" startDate="2014-04-24T00:03:37.000000Z">
+      <Latitude unit="DEGREES">41.472454</Latitude>
+      <Longitude unit="DEGREES">71.167327</Longitude>
+      <Elevation>1482.0</Elevation>
+      <Site>
+        <Name>Terek-Say, Kyrgyzstan</Name>
+      </Site>
+      <TotalNumberChannels>12</TotalNumberChannels>
+      <SelectedNumberChannels>6</SelectedNumberChannels>
+      <Channel code="HHE" startDate="2022-09-30T07:05:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">41.472454</Latitude>
+        <Longitude unit="DEGREES">71.167327</Longitude>
+        <Elevation>1482.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">90.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <Sensor>
+          <Description>Nanometrics T120SPH</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>479199625.7018091</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HHN" startDate="2022-09-30T07:05:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">41.472454</Latitude>
+        <Longitude unit="DEGREES">71.167327</Longitude>
+        <Elevation>1482.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <Sensor>
+          <Description>Nanometrics T120SPH</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>479199625.7018091</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HHZ" startDate="2022-09-30T07:05:00.000000Z" locationCode="00">
+        <Latitude unit="DEGREES">41.472454</Latitude>
+        <Longitude unit="DEGREES">71.167327</Longitude>
+        <Elevation>1482.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <Sensor>
+          <Description>Nanometrics T120SPH</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>479199625.7018091</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HNE" startDate="2022-09-30T07:05:00.000000Z" endDate="2024-06-27T10:22:59.999000Z" locationCode="20">
+        <Latitude unit="DEGREES">41.472454</Latitude>
+        <Longitude unit="DEGREES">71.167327</Longitude>
+        <Elevation>1482.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">90.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <SampleRate unit="SAMPLES/S">200.0</SampleRate>
+        <Sensor>
+          <Description>Nanometrics Titan TACCL-N1</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>202983.1775700935</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HNN" startDate="2022-09-30T07:05:00.000000Z" endDate="2024-06-27T10:22:59.999000Z" locationCode="20">
+        <Latitude unit="DEGREES">41.472454</Latitude>
+        <Longitude unit="DEGREES">71.167327</Longitude>
+        <Elevation>1482.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <SampleRate unit="SAMPLES/S">200.0</SampleRate>
+        <Sensor>
+          <Description>Nanometrics Titan TACCL-N1</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>202983.1775700935</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HNZ" startDate="2022-09-30T07:05:00.000000Z" endDate="2024-06-27T10:22:59.999000Z" locationCode="20">
+        <Latitude unit="DEGREES">41.472454</Latitude>
+        <Longitude unit="DEGREES">71.167327</Longitude>
+        <Elevation>1482.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <SampleRate unit="SAMPLES/S">200.0</SampleRate>
+        <Sensor>
+          <Description>Nanometrics Titan TACCL-N1</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>202983.1775700935</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s**2</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+    </Station>
+  </Network>
+</FDSNStationXML>
