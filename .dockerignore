@@ -1,0 +1,13 @@
+*
+!requirements-service.txt
+!sd_common.py
+!more_models.py
+!spec_model.py
+!train_cnn.py
+!download_asia.py
+!pipeline.py
+!service.py
+!models/*.pt
+!web/index.html
+!demo_events/**
+!phase1_results/phase1_for_compare/stations_channels.csv

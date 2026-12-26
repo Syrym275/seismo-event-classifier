@@ -1,0 +1,36 @@
+{
+  "event_id": "ev_20230724T130852_42p419_72p965",
+  "time": "2023-07-24T13:08:52.240000",
+  "lat": 42.419,
+  "lon": 72.9654,
+  "region": "KYRGYZSTAN",
+  "p_blast": 0.714,
+  "stations": [
+    {
+      "station": "KR.MNAS",
+      "km": 38.44,
+      "waveform": 0.986,
+      "spectrogram": 0.871,
+      "p": 0.928
+    },
+    {
+      "station": "KR.ARK",
+      "km": 109.01,
+      "waveform": 0.784,
+      "spectrogram": 0.458,
+      "p": 0.621
+    },
+    {
+      "station": "KR.ARSB",
+      "km": 121.38,
+      "waveform": 0.398,
+      "spectrogram": 0.788,
+      "p": 0.593
+    }
+  ],
+  "answer": "probably a blast",
+  "action": "sent to an analyst",
+  "reason": "",
+  "seconds": 17.6,
+  "created": "2026-12-26 11:37:09"
+}

@@ -1,1 +1,4 @@
 * text=auto eol=lf
+*.pt binary
+*.hdf5 binary
+*.mseed binary

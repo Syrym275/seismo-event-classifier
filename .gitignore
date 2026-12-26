@@ -30,3 +30,7 @@ venv/
 .idea/
 
 runs/
+
+# the service needs its two trained networks and the example events
+!models/*.pt
+!demo_events/**

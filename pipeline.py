@@ -25,8 +25,16 @@ import download_asia as D
 import sd_common as C
 
 RUNS = os.path.join(C.HERE, "runs")
-MODELS = {"waveform": os.path.join(C.HERE, "results_spark", "scratch", "model_best.pt"),
-          "spectrogram": os.path.join(C.HERE, "results_spark3", "spec_scratch", "model_best.pt")}
+
+
+def _weights(name, trained):
+    """models/<name>.pt (shipped with the service) or the original training result"""
+    f = os.path.join(C.HERE, "models", name + ".pt")
+    return f if os.path.exists(f) else os.path.join(C.HERE, *trained)
+
+
+MODELS = {"waveform": _weights("waveform", ("results_spark", "scratch", "model_best.pt")),
+          "spectrogram": _weights("spectrogram", ("results_spark3", "spec_scratch", "model_best.pt"))}
 LOW, HIGH, THRESHOLD = 0.218, 0.962, 0.47            # below LOW: earthquake, above HIGH: blast, between: analyst
 ALARM_DISAGREE, ALARM_DAY_EXCESS = 0.05, 20
 _models = {}
@@ -116,36 +124,42 @@ def run_event(eid, when, lat, lon, depth=0.0, mag=np.nan, quiet=False):
     return finish(*decide(float(avg.mean())))
 
 
-def cmd_latest(a):
+def latest_events(days=7):
+    """Newest events in our regions from EMSC, newest first."""
     import re
 
     import requests
     from obspy.geodetics.flinnengdahl import FlinnEngdahl
     b = D.ISC_BOX
-    start = pd.Timestamp.now("UTC") - pd.Timedelta(days=a.days)
-    r = requests.get("https://www.seismicportal.eu/fdsnws/event/1/query", timeout=60, params=dict(
-        format="json", limit=300, start=start.strftime("%Y-%m-%dT%H:%M:%S"), minlat=b["minlatitude"], maxlat=b["maxlatitude"],
-        minlon=b["minlongitude"], maxlon=b["maxlongitude"]))
+    now = pd.Timestamp.now("UTC")
+    r = requests.get("https://www.seismicportal.eu/fdsnws/event/1/query", timeout=30, params=dict(
+        format="json", limit=300, start=(now - pd.Timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%S"), minlat=b["minlatitude"],
+        maxlat=b["maxlatitude"], minlon=b["minlongitude"], maxlon=b["maxlongitude"]))
+    if r.status_code == 204:
+        return []
     r.raise_for_status()
-    fe, n = FlinnEngdahl(), 0
+    fe, out = FlinnEngdahl(), []
     for e in r.json()["features"]:
         q = e["properties"]
-        if not re.search(D.REGION_RE, fe.get_region(q["lon"], q["lat"])):
-            continue
-        if pd.Timestamp.now("UTC") - pd.Timestamp(q["time"]) < pd.Timedelta(minutes=10):
-            continue                                                     # the signal is still being recorded
-        run_event("emsc_" + q["unid"], q["time"].rstrip("Z"), q["lat"], q["lon"], q["depth"] or 0.0, q["mag"], quiet=True)
-        n += 1
-        if n == a.count:
-            break
-    print(f"{n} new events processed")
+        region = fe.get_region(q["lon"], q["lat"])
+        if re.search(D.REGION_RE, region) and now - pd.Timestamp(q["time"]) > pd.Timedelta(minutes=10):   # signal must be complete
+            out.append({"id": "emsc_" + q["unid"], "time": q["time"].rstrip("Z"), "lat": q["lat"], "lon": q["lon"],
+                        "depth": max(q["depth"] or 0.0, 0.0), "magnitude": q["mag"], "region": region})
+    return out
+
+
+def cmd_latest(a):
+    ev = latest_events(a.days)[:a.count]
+    for e in ev:
+        run_event(e["id"], e["time"], e["lat"], e["lon"], e["depth"], e["magnitude"], quiet=True)
+    print(f"{len(ev)} new events processed")
 
 
 def cmd_monitor(a):
     """Labels arrive later. Then compare them with the stored predictions and look for sudden changes."""
     e = pd.read_pickle(os.path.join(C.HERE, "figures", "cache", "events.pkl"))
-    w, s = (pd.read_csv(os.path.join(os.path.dirname(MODELS[k]), "predictions_test.csv"), dtype={"event_id": str})
-            for k in ("waveform", "spectrogram"))
+    w, s = (pd.read_csv(os.path.join(C.HERE, k, "predictions_test.csv"), dtype={"event_id": str})
+            for k in ("results_spark/scratch", "results_spark3/spec_scratch"))
     ev = C.event_level(w, (w.p_expl + s.p_expl) / 2)[["event_id", "p"]].merge(e, on="event_id")
     ev = ev[ev.year == a.year]
     rows = []

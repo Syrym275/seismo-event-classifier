@@ -1,0 +1,14 @@
+{
+  "event_id": "ev_20230501T100000_35p700_51p400",
+  "time": "2023-05-01T10:00:00",
+  "lat": 35.7,
+  "lon": 51.4,
+  "region": "NORTHERN AND CENTRAL IRAN",
+  "p_blast": null,
+  "stations": [],
+  "answer": "unknown",
+  "action": "sent to an analyst",
+  "reason": "the model was not trained in this region",
+  "seconds": 0.0,
+  "created": "2026-12-26 11:37:09"
+}

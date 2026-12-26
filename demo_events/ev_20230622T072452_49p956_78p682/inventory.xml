@@ -1,0 +1,800 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<FDSNStationXML xmlns="http://www.fdsn.org/xml/station/1" schemaVersion="1.2">
+  <Source>EarthScope,ObsPy FDSN Routing 1.5.1</Source>
+  <Sender>EarthScope</Sender>
+  <Module>ObsPy 1.5.1</Module>
+  <ModuleURI>https://www.obspy.org</ModuleURI>
+  <Created>2026-12-26T06:36:27.878298Z</Created>
+  <Network code="KZ" startDate="1994-01-01T00:00:00.000000Z">
+    <Description>Kazakhstan Network (KZNET)</Description>
+    <Identifier type="DOI">10.7914/SN/KZ</Identifier>
+    <TotalNumberStations>152</TotalNumberStations>
+    <SelectedNumberStations>6</SelectedNumberStations>
+    <Station code="BAL10" startDate="2021-07-16T00:00:00.000000Z">
+      <Latitude unit="DEGREES">50.17394</Latitude>
+      <Longitude unit="DEGREES">78.3707</Longitude>
+      <Elevation>302.0</Elevation>
+      <Site>
+        <Name>Eastern Kazakhstan experiment, Balapan10</Name>
+      </Site>
+      <TotalNumberChannels>3</TotalNumberChannels>
+      <SelectedNumberChannels>3</SelectedNumberChannels>
+      <Channel code="HHE" startDate="2021-07-16T00:00:00.000000Z" endDate="2023-12-31T00:00:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">50.17394</Latitude>
+        <Longitude unit="DEGREES">78.3707</Longitude>
+        <Elevation>302.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">90.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG40T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>838926000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HHN" startDate="2021-07-16T00:00:00.000000Z" endDate="2023-12-31T00:00:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">50.17394</Latitude>
+        <Longitude unit="DEGREES">78.3707</Longitude>
+        <Elevation>302.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG40T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>838926000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HHZ" startDate="2021-07-16T00:00:00.000000Z" endDate="2023-12-31T00:00:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">50.17394</Latitude>
+        <Longitude unit="DEGREES">78.3707</Longitude>
+        <Elevation>302.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG40T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>838926000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+    </Station>
+    <Station code="BAL5" startDate="2005-08-01T00:00:00.000000Z">
+      <Latitude unit="DEGREES">50.04226</Latitude>
+      <Longitude unit="DEGREES">78.6216</Longitude>
+      <Elevation>332.0</Elevation>
+      <Site>
+        <Name>Eastern Kazakhstan experiment,  Balapan5</Name>
+      </Site>
+      <CreationDate>2005-08-01T00:00:00.000000Z</CreationDate>
+      <TotalNumberChannels>12</TotalNumberChannels>
+      <SelectedNumberChannels>3</SelectedNumberChannels>
+      <Channel code="BHE" startDate="2022-06-14T00:00:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">50.04226</Latitude>
+        <Longitude unit="DEGREES">78.6216</Longitude>
+        <Elevation>332.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">90.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">40.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG40T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>838926000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="BHN" startDate="2022-06-14T00:00:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">50.04226</Latitude>
+        <Longitude unit="DEGREES">78.6216</Longitude>
+        <Elevation>332.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">40.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG40T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>838926000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="BHZ" startDate="2022-06-14T00:00:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">50.04226</Latitude>
+        <Longitude unit="DEGREES">78.6216</Longitude>
+        <Elevation>332.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">40.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG40T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>838926000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+    </Station>
+    <Station code="DEG4" startDate="2018-05-25T00:00:00.000000Z">
+      <Latitude unit="DEGREES">49.751</Latitude>
+      <Longitude unit="DEGREES">78.173</Longitude>
+      <Elevation>545.0</Elevation>
+      <Site>
+        <Name>Degelen experiment, site4, Kazakstan</Name>
+      </Site>
+      <CreationDate>2018-05-25T00:00:00.000000Z</CreationDate>
+      <TotalNumberChannels>3</TotalNumberChannels>
+      <SelectedNumberChannels>3</SelectedNumberChannels>
+      <Channel code="BHE" startDate="2018-05-25T00:00:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">49.7889</Latitude>
+        <Longitude unit="DEGREES">78.0498</Longitude>
+        <Elevation>653.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">90.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">40.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG40T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>838926000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="BHN" startDate="2018-05-25T00:00:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">49.7889</Latitude>
+        <Longitude unit="DEGREES">78.0498</Longitude>
+        <Elevation>653.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">40.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG40T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>838926000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="BHZ" startDate="2018-05-25T00:00:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">49.7889</Latitude>
+        <Longitude unit="DEGREES">78.0498</Longitude>
+        <Elevation>653.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">40.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG40T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>838926000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+    </Station>
+    <Station code="KUR21" startDate="1995-01-15T00:00:00.000000Z">
+      <Comment>
+        <Value>   0.0000 km N    0.0000 km E from KUR21(  50.6222,   78.5311)</Value>
+        <BeginEffectiveTime>1995-01-15T00:00:00.000000Z</BeginEffectiveTime>
+        <EndEffectiveTime>2000-01-01T00:00:00.000000Z</EndEffectiveTime>
+      </Comment>
+      <Comment>
+        <Value>0.0000 km N    0.0000 km E from KUR21(  50.6222,   78.5311)</Value>
+        <BeginEffectiveTime>1995-01-15T00:00:00.000000Z</BeginEffectiveTime>
+        <EndEffectiveTime>2000-01-01T00:00:00.000000Z</EndEffectiveTime>
+      </Comment>
+      <Comment>
+        <Value>   0.0000 km N    0.0000 km E from KUR21(  50.6222,   78.5311)</Value>
+        <BeginEffectiveTime>1995-01-15T00:00:00.000000Z</BeginEffectiveTime>
+        <EndEffectiveTime>2599-12-31T23:59:59.000000Z</EndEffectiveTime>
+      </Comment>
+      <Comment>
+        <Value>0.0000 km N    0.0000 km E from KUR21(  50.6222,   78.5311)</Value>
+        <BeginEffectiveTime>1995-01-15T00:00:00.000000Z</BeginEffectiveTime>
+        <EndEffectiveTime>2599-12-31T23:59:59.000000Z</EndEffectiveTime>
+      </Comment>
+      <Latitude unit="DEGREES">50.622601</Latitude>
+      <Longitude unit="DEGREES">78.530403</Longitude>
+      <Elevation>199.8</Elevation>
+      <Site>
+        <Name>Kurchatov-Cross, Reference point, Kazakstan</Name>
+      </Site>
+      <CreationDate>1995-01-15T00:00:00.000000Z</CreationDate>
+      <TotalNumberChannels>5</TotalNumberChannels>
+      <SelectedNumberChannels>3</SelectedNumberChannels>
+      <Channel code="BH1" startDate="2006-09-25T00:00:00.000000Z" locationCode="">
+        <Comment>
+          <Value>SN#T343</Value>
+        </Comment>
+        <Latitude unit="DEGREES">50.622601</Latitude>
+        <Longitude unit="DEGREES">78.530403</Longitude>
+        <Elevation>199.8</Elevation>
+        <Depth>42.0</Depth>
+        <Azimuth unit="DEGREES">34.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">40.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG3-TB</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>10178100000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>M/S</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>COUNTS</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="BH2" startDate="2006-09-25T00:00:00.000000Z" locationCode="">
+        <Comment>
+          <Value>SN#T343</Value>
+        </Comment>
+        <Latitude unit="DEGREES">50.622601</Latitude>
+        <Longitude unit="DEGREES">78.530403</Longitude>
+        <Elevation>199.8</Elevation>
+        <Depth>42.0</Depth>
+        <Azimuth unit="DEGREES">124.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">40.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG3-TB</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>10093800000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>M/S</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>COUNTS</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="BHZ" startDate="2006-09-25T00:00:00.000000Z" locationCode="">
+        <Comment>
+          <Value>SN#T343</Value>
+        </Comment>
+        <Latitude unit="DEGREES">50.622601</Latitude>
+        <Longitude unit="DEGREES">78.530403</Longitude>
+        <Elevation>199.8</Elevation>
+        <Depth>42.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">40.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG3-TB</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>10237800000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>M/S</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>COUNTS</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+    </Station>
+    <Station code="OP1" startDate="2021-07-15T00:00:00.000000Z">
+      <Latitude unit="DEGREES">50.51613</Latitude>
+      <Longitude unit="DEGREES">77.986</Longitude>
+      <Elevation>271.0</Elevation>
+      <Site>
+        <Name>Eastern Kazakhstan experiment,Opytnoye pole1</Name>
+      </Site>
+      <TotalNumberChannels>3</TotalNumberChannels>
+      <SelectedNumberChannels>3</SelectedNumberChannels>
+      <Channel code="HHE" startDate="2021-07-15T00:00:00.000000Z" endDate="2023-12-31T00:00:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">50.51613</Latitude>
+        <Longitude unit="DEGREES">77.986</Longitude>
+        <Elevation>271.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">90.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG40T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>838926000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HHN" startDate="2021-07-15T00:00:00.000000Z" endDate="2023-12-31T00:00:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">50.51613</Latitude>
+        <Longitude unit="DEGREES">77.986</Longitude>
+        <Elevation>271.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG40T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>838926000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HHZ" startDate="2021-07-15T00:00:00.000000Z" endDate="2023-12-31T00:00:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">50.51613</Latitude>
+        <Longitude unit="DEGREES">77.986</Longitude>
+        <Elevation>271.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG40T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>838926000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+    </Station>
+    <Station code="SAU1" startDate="2021-07-15T00:00:00.000000Z">
+      <Latitude unit="DEGREES">49.86477</Latitude>
+      <Longitude unit="DEGREES">77.59048</Longitude>
+      <Elevation>499.0</Elevation>
+      <Site>
+        <Name>Eastern Kazakhstan experiment,Sary-Uzen1</Name>
+      </Site>
+      <CreationDate>2021-07-15T00:00:00.000000Z</CreationDate>
+      <TotalNumberChannels>6</TotalNumberChannels>
+      <SelectedNumberChannels>6</SelectedNumberChannels>
+      <Channel code="BHE" startDate="2022-06-14T00:00:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">49.86477</Latitude>
+        <Longitude unit="DEGREES">77.59048</Longitude>
+        <Elevation>499.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">90.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">40.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG40T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>838926000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="BHN" startDate="2022-06-14T00:00:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">49.86477</Latitude>
+        <Longitude unit="DEGREES">77.59048</Longitude>
+        <Elevation>499.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">40.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG40T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>838926000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="BHZ" startDate="2022-06-14T00:00:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">49.86477</Latitude>
+        <Longitude unit="DEGREES">77.59048</Longitude>
+        <Elevation>499.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">40.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG40T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>838926000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HHE" startDate="2021-07-15T00:00:00.000000Z" endDate="2023-12-31T00:00:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">49.8648</Latitude>
+        <Longitude unit="DEGREES">77.5905</Longitude>
+        <Elevation>529.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">90.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG40T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>838926000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HHN" startDate="2021-07-15T00:00:00.000000Z" endDate="2023-12-31T00:00:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">49.8648</Latitude>
+        <Longitude unit="DEGREES">77.5905</Longitude>
+        <Elevation>529.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">0.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG40T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>838926000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="HHZ" startDate="2021-07-15T00:00:00.000000Z" endDate="2023-12-31T00:00:00.000000Z" locationCode="">
+        <Latitude unit="DEGREES">49.8648</Latitude>
+        <Longitude unit="DEGREES">77.5905</Longitude>
+        <Elevation>529.0</Elevation>
+        <Depth>0.0</Depth>
+        <Azimuth unit="DEGREES">0.0</Azimuth>
+        <Dip unit="DEGREES">-90.0</Dip>
+        <Type>CONTINUOUS</Type>
+        <Type>GEOPHYSICAL</Type>
+        <SampleRate unit="SAMPLES/S">100.0</SampleRate>
+        <ClockDrift unit="SECONDS/SAMPLE">0.0004</ClockDrift>
+        <CalibrationUnits>
+          <Name>V</Name>
+          <Description>Volts</Description>
+        </CalibrationUnits>
+        <Sensor>
+          <Description>CMG40T</Description>
+        </Sensor>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>838926000.0</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>m/s</Name>
+              <Description>Velocity in Meters Per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>counts</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+    </Station>
+  </Network>
+</FDSNStationXML>

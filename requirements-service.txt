@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+numpy
+pandas
+scipy
+scikit-learn
+h5py
+requests
+obspy
+seisbench
+torch

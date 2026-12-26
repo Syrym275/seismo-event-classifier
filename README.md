@@ -116,6 +116,8 @@ All tables are in `results_spark/analysis/` and `results_spark3/analysis/`, all 
 | `ensemble_threshold.py` | threshold and metrics of the combined model |
 | `label_audit.py` | finds months with missing blast labels |
 | `pipeline.py` | one script from an event to a decision, and monthly monitoring |
+| `service.py`, `web/`, `Dockerfile`, `docker-compose.yml` | the pipeline as an API with a web page, in a container |
+| `models/`, `demo_events/` | the two trained networks and the example events of the service |
 | `adapt_region.py`, `region_classic.py` | adaptation to new regions, gradient boosting on new regions |
 | `compress_test.py` | size and quality with fewer bits per weight |
 | `more_models.py`, `run_batch4.sh` | further network types and ablations (experimental, not fully evaluated) |
@@ -129,6 +131,24 @@ All tables are in `results_spark/analysis/` and `results_spark3/analysis/`, all 
 | `pnw/pnw_pretrain_analysis.py`, `pnw/extract_pnw_subset.py` | select pretraining sets A-E and extract P-aligned waveforms in the Asia format |
 | `pnw/compat_out/`, `pnw/pretrain_out/` | saved PNW comparison and candidate-selection tables; see [PNW guide](pnw/README.md) for reproduction |
 
+## Service: API and web page
+```
+docker compose up --build        # then open http://localhost:8000
+```
+Without Docker: `pip install -r requirements-service.txt`, then `uvicorn service:app --port 8000`.
+
+| Address | Purpose |
+|---|---|
+| `GET /` | web page: choose an event, see the decision |
+| `POST /predict` | time, latitude, longitude, depth -> earthquake, blast or sent to an analyst |
+| `GET /latest` | newest events in our regions (EMSC) |
+| `GET /history` | last answers of the service |
+| `GET /health`, `GET /docs` | status and API description |
+
+A new event takes about 10 to 30 seconds, because its recordings are downloaded first. The three real examples on the page
+also work offline. The service runs on one computer, handles one event at a time and has no login, so it is not meant for the
+public internet.
+
 ## How to run
 ```
 pip install -r requirements.txt
@@ -140,8 +160,8 @@ python train_cnn.py spec_scratch --seeds 0,1,2                 # spectrogram CNN
 python train_cnn.py scratch --holdout kz,kg,xj,tj --seeds 0,1,2   # unseen regions; add --control for the control
 python analyze_results.py results
 ```
-The prediction pipeline needs the two trained networks (`results_spark/scratch`, `results_spark3/spec_scratch`), which are
-shared separately:
+The prediction pipeline uses the two trained networks in `models/`. `monitor` also needs the test predictions of the training
+runs, which are shared separately:
 ```
 python pipeline.py latest --count 1      # newest event in our regions
 python pipeline.py predict --time 2023-06-22T07:24:52 --lat 49.956 --lon 78.682
@@ -167,8 +187,9 @@ history.
 | 19 Dec | Unseen regions, fine-tuning modes, spectrogram CNN |
 | 23 Dec | Combined model evaluated, label problem found, figures |
 | 25 Dec | Prediction pipeline with monitoring, adaptation to new regions, compression test |
+| 26 Dec | API and web page, deployed locally with Docker |
 
-**Next:** comparison with the published QuakeXNet model, API service.
+**Next:** comparison with the published QuakeXNet model, automatic retraining.
 
 ## Data sources
 - ISC Bulletin, International Seismological Centre
