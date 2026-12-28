@@ -43,13 +43,14 @@ Each image says at the bottom which version it uses. We noticed the problem thro
 | 27_what_networks_need | what each network relies on | Results (explains why combining works) | S R |
 | 28_training | training curves | Methodology | R |
 | 29_network_architecture | both networks | Methodology | **S R** |
-| 30_all_experiments | all 183 scored runs | Results | - |
+| 30_all_experiments | the 183 scored runs before the adaptation tests; 39 shows all 303 | Results | - |
 | 31_right_and_wrong | four real recordings | Results | - |
-| 32-34 | system architecture, data flow, production (exported from the slides) | System design (mandatory) | **R** |
+| 32, 33 | system architecture, data flow (exported from the slides) | System design (mandatory) | **R** |
 | 35_ablation | what each part of the model adds | Results | **S R** |
 | 36_size_and_quality | the model with fewer bits per weight | Backup | R |
 | 37_split | training, validation and test years | Methodology | **S R** |
 | 38_simple_idea | the model for people outside ML | Methodology | **S** |
+| 39_all_models | all 303 trained models, exported from the slides | Results | S |
 
 ## Rebuild
 Run from the project folder. The scripts need the datasets and the full result folders, which are not on GitHub.
