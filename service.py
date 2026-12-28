@@ -6,10 +6,12 @@ service.py - the ML service: an API and a small web page around pipeline.py.
 
 GET  /health     is the service ready?
 POST /predict    {"time": "2023-06-22T07:24:52", "lat": 49.956, "lon": 78.682, "depth": 0}  -> decision
+GET  /explain/ID why did the networks decide like this? ID = event_id from the answer of /predict
 GET  /latest     newest events in our regions (EMSC), without a prediction
 GET  /history    the last answers of the service
 """
 import csv
+import json
 import os
 import re
 import threading
@@ -20,6 +22,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
+import explain as X
 import pipeline as P
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -80,6 +83,22 @@ def predict(e: Event):
     with LOCK:
         r = P.run_event(eid, t.isoformat(), e.lat, e.lon, e.depth, quiet=True)
     return r | {"limits": [P.LOW, P.HIGH]}
+
+
+@app.get("/explain/{event_id}")
+def explain(event_id: str):
+    """Hide parts of the recordings one by one and see how the answer changes. Needs an earlier /predict of the event."""
+    d = os.path.join(P.RUNS, event_id)
+    if not re.fullmatch(r"[0-9A-Za-z_-]{1,80}", event_id) or not os.path.exists(os.path.join(d, "dataset", "waveforms.hdf5")):
+        raise HTTPException(404, "There is no recording for this event. Ask /predict first.")
+    with LOCK:
+        m = P.pd.read_csv(os.path.join(d, "dataset", "metadata.csv"), dtype={"event_id": str})
+        x = P.C.read_waveforms(os.path.join(d, "dataset", "waveforms.hdf5"), m.trace_name)
+        r = X.explain_event(P.models(), x, m.path_ep_distance_km.astype(float).tolist(),
+                            [f"{a}.{b}" for a, b in zip(m.station_network_code, m.station_code)], P.THRESHOLD)
+        with open(os.path.join(d, "explanation.json"), "w", encoding="utf-8") as f:
+            json.dump(r, f)
+    return r
 
 
 @app.get("/latest")

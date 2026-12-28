@@ -6,6 +6,7 @@
 !train_cnn.py
 !download_asia.py
 !pipeline.py
+!explain.py
 !service.py
 !models/*.pt
 !web/index.html
