@@ -4,7 +4,7 @@ WORKDIR /app
 COPY requirements-service.txt .
 RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu \
  && pip install --no-cache-dir -r requirements-service.txt
-COPY sd_common.py more_models.py spec_model.py train_cnn.py download_asia.py pipeline.py service.py ./
+COPY sd_common.py more_models.py spec_model.py train_cnn.py download_asia.py pipeline.py explain.py service.py ./
 COPY models ./models
 COPY web ./web
 COPY phase1_results/phase1_for_compare/stations_channels.csv ./phase1_results/phase1_for_compare/stations_channels.csv
