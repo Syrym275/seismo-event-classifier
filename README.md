@@ -215,23 +215,6 @@ Results are written to `results/<experiment>/`. Finished experiments are skipped
 Work on your own branch and open a pull request to `main`. Put each new model in its own file, and load data and compute
 metrics with `sd_common.py` so that results stay comparable. Choose models on 2022; use 2023 only for the final score.
 
-## Project timeline
-Development started in November 2026. The code was moved to GitHub in December, so earlier steps are not in the commit
-history.
-
-| Date (2026) | Step |
-|---|---|
-| 22-25 Nov | PNW data analysis, comparison with Asia, 5 pretraining sets extracted |
-| 28-30 Nov | Central Asia dataset for 2019-2023 built and checked |
-| 3 Dec | Classic baseline; first CNN, pretraining and fine-tuning runs |
-| 4-5 Dec | 3 seeds, self-supervised pretraining, learning curves, earthquake undersampling |
-| 7 Dec | Analysis of labels, metadata and features |
-| 19 Dec | Unseen regions, fine-tuning modes, spectrogram CNN |
-| 23 Dec | Combined model evaluated, label problem found, figures |
-| 25 Dec | Prediction pipeline with monitoring, adaptation to new regions, compression test |
-| 26 Dec | API and web page, deployed locally with Docker |
-| 28 Dec | Explanations on the web page, list of all experiments and models |
-
 ## Sources
 **Data:** ISC Bulletin, International Seismological Centre. FDSN archives (EarthScope, GFZ), networks II, IU, KC, KR, KZ, CK.
 PNW-ML: Ni et al. (2023), Seismica. **Tools:** ObsPy, SeisBench, PyTorch, scikit-learn, FastAPI, Docker.
